@@ -69,9 +69,9 @@ const Navbar = () => {
                   {/* Hover Modal */}
                   {hoverContents[item.title] && (
                     <div
-                      className={`absolute top-full left-0 mt-4 w-[500px] z-50 transition-all duration-300 transform ${activeItem === item.title
-                        ? "opacity-100 scale-100 visible"
-                        : "opacity-0 scale-95 invisible"
+                      className={`absolute top-full left-1/2 mt-4 w-[500px] z-50 transition-all duration-300 transform -translate-x-1/2 ${activeItem === item.title
+                          ? "opacity-100 scale-100 visible"
+                          : "opacity-0 scale-95 invisible"
                         }`}
                       onMouseEnter={() => setActiveItem(item.title)}
                       onMouseLeave={() => setActiveItem(null)}
@@ -142,11 +142,11 @@ const Navbar = () => {
       </nav>
       <div className=" xl:hidden flex justify-start border-t border-gray-200 overflow-x-auto snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling-touch] [scrollbar-width:none] whitespace-nowrap scrollbar-none items-center bg-white p-2.5">
         {MenuItems.map((item, index) => (
-         <ul key={index}>
-           <li className="mr-4">
-            <Link className="font-semibold text-gray-600 text-[1.0rem]  leading-[1.3] hover:text-orange-500" href={item.link}>{item.title}</Link>
-          </li>
-         </ul>
+          <ul key={index}>
+            <li className="mr-4">
+              <Link className="font-semibold text-gray-600 text-[1.0rem]  leading-[1.3] hover:text-orange-500" href={item.link}>{item.title}</Link>
+            </li>
+          </ul>
         ))}
 
       </div>
