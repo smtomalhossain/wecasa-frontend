@@ -6,7 +6,7 @@ import { MenuItemTypes } from "./types";
 export const MenuItems: MenuItemTypes[] = [
   {
     title: "Ménage",
-    link: "/",
+    link: "/home-cleaning",
   },
   {
     title: "Garde d'enfants",
