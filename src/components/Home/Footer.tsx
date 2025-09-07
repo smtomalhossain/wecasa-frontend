@@ -6,10 +6,10 @@ import { FaSquareInstagram } from 'react-icons/fa6';
 const Footer = () => {
   return (
     <footer className="bg-white  py-12">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 xl:px-6">
+      <div className="max-w-[1161px] mx-auto px-[0.5rem] py-4">
         <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-6 gap-8">
           {/* Column 1: Logo and description */}
-          <div className="col-span-1 md:col-span-1 lg:col-span-2">
+          <div className="col-span-1 md:col-span-1 lg:col-span-2 justify-start">
             <div className="flex flex-col gap-2 items-center">
               <span className="text-4xl font-black text-gray-800">W</span>
               <span className="text-black-600 text-center font-bold ">Services daide et de <br /> bien-être à domicile</span>
@@ -64,7 +64,7 @@ const Footer = () => {
               <li className="relative">
                 <a href="#" className="flex items-center">
                   Nous rejoindre
-                  <span className="absolute top-0 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">On recrute !</span>
+                  <span className="absolute top-0 lg:-right-7 right-50  bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">On recrute !</span>
                 </a>
               </li>
             </ul>

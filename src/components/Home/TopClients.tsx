@@ -15,8 +15,8 @@ const TopClients: React.FC = () => {
   };
 
   return (
-    <div className="py-12 px-4 md:px-16 lg:px-32 xl:px-48">
-      <h2 className="text-4xl font-black mb-8 text-left text-gray-800">
+    <div className="py-12 max-w-[1161px] mx-auto px-[0.5rem]">
+      <h2 className="text-3xl md:text-4xl font-black mb-8 text-left text-gray-800">
         Les services Wecasa dans nos top villes
       </h2>
 

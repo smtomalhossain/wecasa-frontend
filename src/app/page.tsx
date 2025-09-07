@@ -14,8 +14,8 @@ export default function Home() {
       <ServiceCard />
       <Review />
       <VideoSection/> 
-      <BreakingNews/>
       <TopClients/>
+      <BreakingNews/>
     </>
   );
 }
