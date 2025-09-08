@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { FaCheck, FaStar } from "react-icons/fa";
+import Image from "next/image";
 
 const HeroSection = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -47,7 +48,7 @@ const HeroSection = () => {
           <ul className="text-lg text-black mb-8 text-left">
             <li className="flex items-center gap-3">
               <FaCheck />
-              Dès 26,90€/h, soit 13,45€/h avec l'avance immédiate de crédit d'impôt
+              Dès 26,90€/h, soit 13,45€/h avec l&apos;avance immédiate de crédit d&apos;impôt
             </li>
             <li className="flex items-center gap-3">
               <FaCheck />
@@ -72,9 +73,11 @@ const HeroSection = () => {
         {/* Right Image */}
         <div className="lg:w-1/2  justify-center md:justify-end mt-10 md:mt-0 flex">
           <div className="rounded-lg overflow-hidden shadow-2xl">
-            <img
+            <Image
               src="/home-cleaning.webp"
               alt="Ménage à domicile"
+              width={500}
+              height={400}
               className="w-full h-auto object-cover"
             />
           </div>

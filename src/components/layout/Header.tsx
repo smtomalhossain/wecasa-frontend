@@ -1,24 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
-import HoverModal from "./HovelModal";
+import HoverModal from "../Home/HovelModal";
 import { hoverContents, MenuItems } from "@/assets/menuData";
 import { MenuIcon } from "@/assets/data";
 import { IoCloseSharp } from "react-icons/io5";
-import MobileMenu from "./MobileMenu";
+import MobileMenu from "../Home/MobileMenu";
 
 const Navbar = () => {
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [bannerVisible, setBannerVisible] = useState(true);
+  const [bannerVisible, setBannerVisible] = useState(false); // Start with false to prevent flash
+  const [isClient, setIsClient] = useState(false);
+
+  // Handle client-side hydration
+  useEffect(() => {
+    setIsClient(true);
+    const bannerClosed = sessionStorage.getItem('bannerClosed');
+    setBannerVisible(bannerClosed !== 'true');
+  }, []);
+
+  // Handle banner close with session storage
+  const handleBannerClose = () => {
+    setBannerVisible(false);
+    sessionStorage.setItem('bannerClosed', 'true');
+  };
 
 
   return (
-    <div className=" bg-white sticky w-full top-0 z-50 shadow-md shadow-b ">
+    <div className=" bg-white sticky w-full top-0 z-50">
       {/* Top Banner */}
-      {bannerVisible && (
+      {isClient && bannerVisible && (
         <div className="relative text-center font-medium py-3 bg-[rgb(234,102,63)] px-4 md:px-0">
           <p className="text-sm flex items-center justify-center text-white font-bold gap-2 flex-wrap">
             🔥 OFFRE SPÉCIALE : -25% sur votre première session ménage régulier avec le code RENTREE25
@@ -29,7 +43,7 @@ const Navbar = () => {
 
           {/* Close Button */}
           <button
-            onClick={() => setBannerVisible(false)}
+            onClick={handleBannerClose}
             className="absolute top-2 md:top-1/2 right-2 md:right-4 text-white font-bold text-xl cursor-pointer hover:text-gray-200 transform md:-translate-y-1/2"
             aria-label="Close banner"
           >

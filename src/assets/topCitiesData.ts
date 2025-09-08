@@ -1,10 +1,10 @@
 // type/interface declare
 interface ServiceCities {
   title: string;
-  clients: string[];
+  cities: string[];
 }
 
-interface TopClientsData {
+interface TopCitiesData {
   menage: ServiceCities;
   repassage: ServiceCities;
   gardeEnfants: ServiceCities;
@@ -14,10 +14,10 @@ interface TopClientsData {
 }
 
 // object
-export const topClientsData: TopClientsData = {
+export const topCitiesData: TopCitiesData = {
   menage: {
     title: "Ménage",
-    clients: [
+    cities: [
       "Ménage à Paris",
       "Ménage à Marseille",
       "Ménage à Lyon",
@@ -34,7 +34,7 @@ export const topClientsData: TopClientsData = {
   },
   repassage: {
     title: "Repassage",
-    clients: [
+    cities: [
       "Repassage à Paris",
       "Repassage à Marseille",
       "Repassage à Lyon",
@@ -51,22 +51,22 @@ export const topClientsData: TopClientsData = {
   },
   gardeEnfants: {
     title: "Garde d'enfants",
-    clients: [
-      "Garde d’enfants à Paris",
-      "Garde d’enfants à Lyon",
-      "Garde d’enfants à Courbevoie",
-      "Garde d’enfants à Boulogne-Billancourt",
-      "Garde d’enfants à Asnières-sur-Seine",
-      "Garde d’enfants à Argenteuil",
-      "Garde d’enfants à Neuilly-sur-Seine",
-      "Garde d’enfants à Issy-les-Moulineaux",
-      "Garde d’enfants à Suresnes",
-      "Garde d’enfants à Vincennes",
+    cities: [
+      "Garde d'enfants à Paris",
+      "Garde d'enfants à Lyon",
+      "Garde d'enfants à Courbevoie",
+      "Garde d'enfants à Boulogne-Billancourt",
+      "Garde d'enfants à Asnières-sur-Seine",
+      "Garde d'enfants à Argenteuil",
+      "Garde d'enfants à Neuilly-sur-Seine",
+      "Garde d'enfants à Issy-les-Moulineaux",
+      "Garde d'enfants à Suresnes",
+      "Garde d'enfants à Vincennes",
     ],
   },
   coiffure: {
     title: "Coiffure",
-    clients: [
+    cities: [
       "Coiffure à Paris",
       "Coiffure à Marseille",
       "Coiffure à Lyon",
@@ -83,7 +83,7 @@ export const topClientsData: TopClientsData = {
   },
   beaute: {
     title: "Beauté",
-    clients: [
+    cities: [
       "Beauté à Paris",
       "Beauté à Marseille",
       "Beauté à Lyon",
@@ -100,7 +100,7 @@ export const topClientsData: TopClientsData = {
   },
   massage: {
     title: "Massage",
-    clients: [
+    cities: [
       "Massage à Paris",
       "Massage à Marseille",
       "Massage à Lyon",
