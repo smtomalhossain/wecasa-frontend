@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { Work_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+const workSans = Work_Sans({
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-work-sans",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -14,13 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-      </head>
-      <body>
+    <html lang="en" className={workSans.variable}>
+      <body className="font-work-sans">
         <Navbar/>
         {children}
         <Footer/>
