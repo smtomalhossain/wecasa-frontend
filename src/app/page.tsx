@@ -1,21 +1,21 @@
 import BreakingNews from "@/components/Home/BreakingNews";
-import ColorCard from "@/components/Home/ColorCard";
+import ServiceCategories from "@/components/Home/ServiceCategories";
 import HeroSection from "@/components/Home/HeroSection";
 import Review from "@/components/Home/Review";
 import ServiceCard from "@/components/Home/ServiceCard";
-import TopClients from "@/components/Home/TopClients";
+import TopCities from "@/components/Home/TopCities";
 import VideoSection from "@/components/Home/VideoSection";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <ColorCard />
+      <ServiceCategories />
       <ServiceCard />
       <Review />
-      <VideoSection/> 
-      <TopClients/>
-      <BreakingNews/>
+      <VideoSection />
+      <TopCities />
+      <BreakingNews />
     </>
   );
 }

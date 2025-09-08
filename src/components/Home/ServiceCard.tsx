@@ -4,6 +4,7 @@ import { ServicesData } from "@/assets/data";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, useEffect } from "react"; // Import useState and useEffect
+import PageLayout from "@/components/layout/PageLayout";
 
 const ServiceCard = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -55,10 +56,11 @@ const ServiceCard = () => {
   };
 
   return (
-    <div className="flex flex-col max-w-[1161px] mx-auto px-[0.5rem] py-4 pt-10">
-      <h2 className="text-3xl md:text-4xl font-black mb-3 text-left text-gray-800">
-        Services à domicile populaires
-      </h2>
+    <PageLayout variant="default">
+      <div className="flex flex-col">
+        <h2 className="text-3xl md:text-4xl font-black mb-3 text-left text-gray-800">
+          Services à domicile populaires
+        </h2>
       <div className="relative">
         <div
           ref={scrollContainerRef}
@@ -132,7 +134,8 @@ const ServiceCard = () => {
           </svg>
         </button>
       </div>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 
