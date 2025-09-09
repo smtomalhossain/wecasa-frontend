@@ -6,6 +6,7 @@ import FindKeeper from "@/components/Cleaning/FindKeeper";
 import ServiceCard from "@/components/Home/ServiceCard";
 import About from "@/components/Cleaning/About";
 import BreadCrumb from "@/components/Cleaning/BreadCrumb";
+import StickyButton from "@/components/layout/StickyButton";
 
 const Cleaning = () => {
     return (
@@ -17,6 +18,7 @@ const Cleaning = () => {
        <FindKeeper/>
        <About/>
        <BreadCrumb/>
+       <StickyButton/>
        </>
     );
 }
