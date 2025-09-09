@@ -4,7 +4,7 @@ import Image from 'next/image';
 import React from 'react';
 import { FaStar } from 'react-icons/fa';
 import PageLayout from '../layout/PageLayout';
-import { HeroDataTypes } from '@/assets/data/home-cleaning/heroSectionData';
+import { HeroDataTypes } from '@/assets/data/house-keeping/keepingHeroData';
 
 
 
@@ -40,7 +40,7 @@ const CleaningHeroSection: React.FC<{ data: HeroDataTypes }> = ({ data }) => {
                   const Icon = item.icon;
                   return (
                     <li key={index} className="flex items-center gap-4">
-                      <Icon />
+                      {Icon && <Icon />}
                       {item.text}
                     </li>
                   );

@@ -1,12 +1,14 @@
 "use client"
 
-import { cleaningReviewData } from '@/assets/data/home-cleaning/cleaningReviewData'
 import React from 'react'
 import { FaStar } from 'react-icons/fa'
 import PageLayout from '../layout/PageLayout'
+import { ReviewData } from '@/assets/data/house-keeping/keepingReviewData'
+
+// Define the type for a single review item
 
 
-const Review = () => {
+const Review: React.FC<{ data: ReviewData }> = ({ data }) => {
   return (
     <section className="text-gray-700">
       <PageLayout variant="default">
@@ -14,32 +16,34 @@ const Review = () => {
           <div className="space-y-3">
             <h2 className="text-3xl font-black text-gray-900">Les avis ménage</h2>
             <div className="flex items-end gap-6">
-              <span className="text-yellow-400 font-black text-5xl leading-none">4,9/5</span>
-              
+              <span className="text-yellow-400 font-black text-5xl leading-none">
+                {data.averageRating}
+              </span>
               <p className="text-sm font-semibold text-gray-900">
-                Déjà 465 920 avis <br /> collectés par <a href="#" className="underline font-semibold">eKomi</a>
+                Déjà {data.totalReviews} avis <br /> collectés par <a href="#" className="underline font-semibold">eKomi</a>
               </p>
-
             </div>
-
           </div>
 
           <div className="lg:col-span-2">
-            <div className="flex flex-col divide-y divide-gray-100 ]">
-              {cleaningReviewData.map((r, idx) => (
-                <div key={idx} className="py-4 md:p-8">
+            <div className="flex flex-col divide-y divide-gray-100">
+              {data.reviews.map((r, idx) => (
+                <div key={idx} className="py-4  md:px-4">
                   <div className="flex items-center gap-2 text-sm text-gray-500">
                     <div className="flex gap-1 text-yellow-400">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <FaStar key={i} className="w-5 h-5" />
+                        <FaStar
+                          key={i}
+                          className={`w-5 h-5 ${i < r.rating ? 'text-yellow-400' : 'text-gray-300'}`}
+                        />
                       ))}
                     </div>
-                    <span className="font-semibold text-gray-800 ">5/5</span>
+                    <span className="font-semibold text-gray-800 ">{r.rating}/5</span>
                     <span>•</span>
                     <span>{r.meta}</span>
                   </div>
                   <h3 className="mt-3 font-semibold text-gray-900 text-sm">{r.title}</h3>
-                  <p className="mt-3 text-gray-800 leading-relaxed">{r.text}</p>
+                  <p className="mt-3 text-gray-900 leading-relaxed">{r.text}</p>
                   <p className="mt-3 text-sm text-gray-500">{r.author}</p>
                 </div>
               ))}

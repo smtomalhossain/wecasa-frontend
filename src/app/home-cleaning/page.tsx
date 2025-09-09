@@ -7,13 +7,14 @@ import About from "@/components/Cleaning/About";
 import BreadCrumb from "@/components/Cleaning/BreadCrumb";
 import StickyButton from "@/components/layout/StickyButton";
 import CleaningHeroSection from "@/components/Cleaning/CleaningHeroSection";
+import { cleaningReviewData } from "@/assets/data/home-cleaning/cleaningReviewData";
 
 const Cleaning = () => {
     return (
        <>
        <CleaningHeroSection data={cleaningHeroData} />
        <Features />
-       <Review />
+       <Review data={cleaningReviewData}/>
        <ServiceCard/>
        <FindKeeper/>
        <About/>
