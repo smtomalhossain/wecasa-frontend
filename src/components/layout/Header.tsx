@@ -54,7 +54,7 @@ const Navbar = () => {
 
 
       {/* Navbar */}
-      <nav className="relative lg:h-[95px] h-[60px] flex items-center justify-between max-w-[1161px] mx-auto px-[0.5rem] py-4 bg-white text-gray-900 transition-all ">
+      <nav className="relative lg:h-[95px] h-[60px] flex items-center justify-between max-w-[1161px] mx-auto px-[0.5rem] py-4 bg-white text-gray-900 transition-all border-b border-gray-200 ">
         {/* Logo */}
 
         <div className="flex items-center gap-6">
