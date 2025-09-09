@@ -1,10 +1,14 @@
 import { keepingHeroData } from '@/assets/data/house-keeping/keepingHeroData';
 import { KeepingReviewData } from '@/assets/data/house-keeping/keepingReviewData';
-import CleaningHeroSection from '@/components/Cleaning/CleaningHeroSection';
-import Features from '@/components/Cleaning/Features';
-import Review from '@/components/Cleaning/Review';
+import CleaningHeroSection from '@/components/HomeCleaning/CleaningHeroSection';
+import Features from '@/components/HomeCleaning/Features';
+import Review from '@/components/HomeCleaning/Review';
 import ServiceCard from '@/components/Home/ServiceCard';
+import HouseMoving from '@/components/HouseKeeping/HouseMoving';
 import React from 'react';
+import TopArticles from '@/components/HouseKeeping/TopArticles';
+import BreadCrumb from '@/components/HomeCleaning/BreadCrumb';
+import About from '@/components/HomeCleaning/About';
 
 const HouseKeeping = () => {
     return (
@@ -13,8 +17,12 @@ const HouseKeeping = () => {
             <Features/>
             <ServiceCard/>
             <Review data={KeepingReviewData}/>
+            <HouseMoving/>
+            <About/>
+            <TopArticles/>
+            <BreadCrumb/>
         </>
     );
-}
+}       
 
 export default HouseKeeping;

@@ -1,12 +1,12 @@
-import Features from "@/components/Cleaning/Features";
+import Features from "@/components/HomeCleaning/Features";
 import { cleaningHeroData } from "@/assets/data/home-cleaning/heroSectionData";
-import Review from "@/components/Cleaning/Review";
-import FindKeeper from "@/components/Cleaning/FindKeeper";
+import Review from "@/components/HomeCleaning/Review";
+import FindKeeper from "@/components/HomeCleaning/FindKeeper";
 import ServiceCard from "@/components/Home/ServiceCard";
-import About from "@/components/Cleaning/About";
-import BreadCrumb from "@/components/Cleaning/BreadCrumb";
+import About from "@/components/HomeCleaning/About";
+import BreadCrumb from "@/components/HomeCleaning/BreadCrumb";
 import StickyButton from "@/components/layout/StickyButton";
-import CleaningHeroSection from "@/components/Cleaning/CleaningHeroSection";
+import CleaningHeroSection from "@/components/HomeCleaning/CleaningHeroSection";
 import { cleaningReviewData } from "@/assets/data/home-cleaning/cleaningReviewData";
 
 const Cleaning = () => {
