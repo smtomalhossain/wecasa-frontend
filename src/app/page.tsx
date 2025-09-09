@@ -1,16 +1,16 @@
 import BreakingNews from "@/components/Home/BreakingNews";
 import ServiceCategories from "@/components/Home/ServiceCategories";
-import HeroSection from "@/components/Cleaning/HeroSection";
 import Review from "@/components/Home/Review";
 import ServiceCard from "@/components/Home/ServiceCard";
 import TopCities from "@/components/Home/TopCities";
 import VideoSection from "@/components/Home/VideoSection";
-import { cleaningHeroData } from "@/assets/data/home-cleaning/heroSectionData";
+import HomeHeroSection from "@/components/Home/HomeHeroSection";
+
 
 export default function Home() {
   return (
     <>
-      <HeroSection data={cleaningHeroData}/>
+      <HomeHeroSection />
       <ServiceCategories />
       <ServiceCard />
       <Review />

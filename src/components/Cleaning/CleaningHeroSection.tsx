@@ -9,8 +9,8 @@ import { HeroDataTypes } from '@/assets/data/home-cleaning/heroSectionData';
 
 
 // The component now accepts 'data' as a prop
-const HeroSection: React.FC<{ data: HeroDataTypes }> = ({ data }) => {
-  console.log(data)
+const CleaningHeroSection: React.FC<{ data: HeroDataTypes }> = ({ data }) => {
+  
   return (
     <div className="bg-no-repeat bg-[length:100%_130%] bg-top 
          bg-[url('https://www.wecasa.fr/packs/media/images/components/base/container/gradient-hero-banner-mobile-a6f076440e786e4d47868ae072b97397.jpg')] 
@@ -86,4 +86,4 @@ const HeroSection: React.FC<{ data: HeroDataTypes }> = ({ data }) => {
   );
 };
 
-export default HeroSection;
+export default CleaningHeroSection;
