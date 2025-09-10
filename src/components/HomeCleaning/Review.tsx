@@ -1,14 +1,21 @@
 "use client"
 
-import React from 'react'
-import { FaStar } from 'react-icons/fa'
-import PageLayout from '../layout/PageLayout'
-import { ReviewData } from '@/assets/data/house-keeping/keepingReviewData'
+import React, { useState } from 'react';
+import { FaStar } from 'react-icons/fa';
+import PageLayout from '../layout/PageLayout';
+import { ReviewData } from '@/assets/data/house-keeping/keepingReviewData';
 
 // Define the type for a single review item
 
-
 const Review: React.FC<{ data: ReviewData }> = ({ data }) => {
+  // State to manage the number of visible reviews, starting with 3
+  const [visibleReviews, setVisibleReviews] = useState(3);
+
+  // Function to show 2 more reviews
+  const handleShowMoreReviews = () => {
+    setVisibleReviews(prevCount => prevCount + 2);
+  };
+
   return (
     <section className="text-gray-700">
       <PageLayout variant="default">
@@ -27,8 +34,9 @@ const Review: React.FC<{ data: ReviewData }> = ({ data }) => {
 
           <div className="lg:col-span-2">
             <div className="flex flex-col divide-y divide-gray-100">
-              {data.reviews.map((r, idx) => (
-                <div key={idx} className="py-4  md:px-4">
+              {/* Slice the reviews array to show only the visible ones */}
+              {data.reviews.slice(0, visibleReviews).map((r, idx) => (
+                <div key={idx} className="py-4 md:px-4">
                   <div className="flex items-center gap-2 text-sm text-gray-500">
                     <div className="flex gap-1 text-yellow-400">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -50,9 +58,15 @@ const Review: React.FC<{ data: ReviewData }> = ({ data }) => {
             </div>
 
             <div className="mt-6 flex justify-center">
-              <button className="px-5 py-2 rounded-full cursor-pointer border border-gray-900 text-gray-700 hover:bg-gray-50 transition">
-                Voir plus d’avis
-              </button>
+              {/* Conditionally render the button only if there are more reviews to show */}
+              {visibleReviews < data.reviews.length && (
+                <button
+                  onClick={handleShowMoreReviews}
+                  className="px-5 py-2 rounded-full cursor-pointer border border-gray-900 text-gray-700 hover:bg-gray-50 transition"
+                >
+                  Voir plus d’avis
+                </button>
+              )}
             </div>
           </div>
         </div>
