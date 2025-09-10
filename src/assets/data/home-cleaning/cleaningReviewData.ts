@@ -37,5 +37,33 @@ export const cleaningReviewData: ReviewData = {
         meta: "il y a 4 heures",
         rating: 4, // A rating of 4 out of 5
       },
+      {
+        title: "Ménage ponctuel classique",
+        text: "Parfait comme toujours !",
+        author: "Victoire (Paris, 75020)",
+        meta: "il y a 4 heures",
+        rating: 4, // A rating of 4 out of 5
+      },
+      {
+        title: "Ménage ponctuel classique",
+        text: "Parfait comme toujours !",
+        author: "Victoire (Paris, 75020)",
+        meta: "il y a 4 heures",
+        rating: 4, // A rating of 4 out of 5
+      },
+      {
+        title: "Ménage ponctuel classique",
+        text: "Parfait comme toujours !",
+        author: "Victoire (Paris, 75020)",
+        meta: "il y a 4 heures",
+        rating: 4, // A rating of 4 out of 5
+      },
+      {
+        title: "Ménage ponctuel classique",
+        text: "Parfait comme toujours !",
+        author: "Victoire (Paris, 75020)",
+        meta: "il y a 4 heures",
+        rating: 4, // A rating of 4 out of 5
+      },
     ],
   }
