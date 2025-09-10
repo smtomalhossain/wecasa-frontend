@@ -37,3 +37,55 @@ body {
   }
 }
 
+/* Custom Range Slider Styles - easy to tweak via CSS variables */
+.slider {
+  --slider-track-height: px;
+  --slider-track-bg: #e5e7eb; /* gray-200 */
+  --slider-thumb-size: 32px;
+  --slider-thumb-bg: hsl(0, 0%, 100%);
+  --slider-thumb-border-color: #2f2f2f;
+  --slider-thumb-border-width: 3px;
+  --slider-thumb-: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.slider::-webkit-slider-track {
+  height: var(--slider-track-height);
+  background: var(--slider-track-bg);
+  border-radius: 9999px;
+}
+
+.slider::-moz-range-track {
+  height: var(--slider-track-height);
+  background: var(--slider-track-bg);
+  border-radius: 9999px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: var(--slider-thumb-size);
+  width: var(--slider-thumb-size);
+  border-radius: 9999px;
+  background: var(--slider-thumb-bg);
+  cursor: pointer;
+  border: var(--slider-thumb-border-width) solid var(--slider-thumb-border-color);
+  box-shadow: var(--slider-thumb-shadow);
+  margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+}
+
+.slider::-moz-range-thumb {
+  height: var(--slider-thumb-size);
+  width: var(--slider-thumb-size);
+  border-radius: 9999px;
+  background: var(--slider-thumb-bg);
+  cursor: pointer;
+  border: var(--slider-thumb-border-width) solid var(--slider-thumb-border-color);
+  box-shadow: var(--slider-thumb-shadow);
+}
+

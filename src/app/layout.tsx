@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Work_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import ConditionalLayout from "@/components/layout/ConditionalLayout";
 
 const workSans = Work_Sans({
   subsets: ["latin"],
@@ -23,9 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={workSans.variable}>
       <body className="font-work-sans">
-        <Navbar/>
-        {children}
-        <Footer/>
+        <ConditionalLayout>
+          {children}
+        </ConditionalLayout>
       </body>
     </html>
   );
