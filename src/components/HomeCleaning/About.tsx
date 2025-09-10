@@ -10,10 +10,10 @@ const About = () => {
                 </h1>
             </div>
 
-            {/* Row 1 - Left side boxes */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            {/* Masonry Grid Layout */}
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
                 {/* Box 1 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Pourquoi les meilleurs hommes et femmes de ménage de France sont chez Wecasa?
                     </h2>
@@ -30,7 +30,7 @@ const About = () => {
                 </div>
 
                 {/* Box 2 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Vous souhaitez tout savoir sur le crédit d&apos;impôt ménage de 50% avec Wecasa?
                     </h2>
@@ -50,7 +50,7 @@ const About = () => {
                 </div>
 
                 {/* Box 3 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Vous êtes à la recherche de services de ménage ponctuel ou régulier?
                     </h2>
@@ -80,12 +80,9 @@ const About = () => {
                         </li>
                     </ul>
                 </div>
-            </div>
 
-            {/* Row 2 - Right side boxes */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {/* Box 4 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Pourquoi faire confiance à Wecasa dans le cadre d&apos;un service de ménage à domicile ?
                     </h2>
@@ -113,7 +110,7 @@ const About = () => {
                 </div>
 
                 {/* Box 5 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         En bref, le service Wecasa Ménage c&apos;est :
                     </h2>
@@ -154,7 +151,7 @@ const About = () => {
                 </div>
 
                 {/* Box 6 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Combien coûte une session de nettoyage Wecasa?
                     </h2>
@@ -169,12 +166,9 @@ const About = () => {
                         </p>
                     </div>
                 </div>
-            </div>
 
-            {/* Row 3 - Bottom boxes */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 {/* Box 7 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Une session Wecasa Ménage à Domicile : comment ça fonctionne ?
                     </h2>
@@ -214,7 +208,7 @@ const About = () => {
                 </div>
 
                 {/* Box 8 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">
                         Besoin d&apos;idées pour votre prochaine prestation de ménage-repassage à domicile ?
                     </h3>
@@ -251,7 +245,7 @@ const About = () => {
                 </div>
 
                 {/* Box 9 */}
-                <div className="border border-gray-200 p-4 rounded-xl ">
+                <div className="break-inside-avoid border border-gray-200 p-4 rounded-xl">
                     <h2 className="text-xl font-bold text-gray-900 mb-3">
                         Comment réserver un service de ménage à domicile urgent près de chez moi ?
                     </h2>
