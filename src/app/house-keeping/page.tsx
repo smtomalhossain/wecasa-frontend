@@ -9,6 +9,7 @@ import React from 'react';
 import TopArticles from '@/components/HouseKeeping/TopArticles';
 import BreadCrumb from '@/components/HomeCleaning/BreadCrumb';
 import AboutKeeping from '@/components/HouseKeeping/AboutKeeping';
+import StickyButton from '@/components/layout/StickyButton';
 
 const HouseKeeping = () => {
     return (
@@ -21,6 +22,7 @@ const HouseKeeping = () => {
             <AboutKeeping/>
             <TopArticles/>
             <BreadCrumb/>
+            <StickyButton/>
         </>
     );
 }       

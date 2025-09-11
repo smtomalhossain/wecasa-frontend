@@ -2,12 +2,12 @@ import React from 'react';
 
 const YourIncome = () => {
   return (
-    <div className="bg-white rounded-t-4xl sm:rounded-none py-20">
+    <div className="bg-white rounded-t-4xl sm:rounded-none py-6 lg:py-18">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center text-gray-900 mb-12">
+        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-left text-gray-900 mb-12">
           Réinventez vos conditions de travail
         </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-4 lg:gap-6">
           {/* Card 1 */}
           <div className="p-6 md:p-8 bg-white rounded-2xl shadow-[0px_0.133333rem_1.33333rem_rgba(47,47,47,0.06)]">
             {/* Icon in top-left corner */}
@@ -61,7 +61,7 @@ const YourIncome = () => {
         <div className="flex justify-center mt-12">
           <a
             href="#"
-            className="inline-flex cursor-pointer justify-center items-center rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white text-lg py-2 px-4 font-bold hover:from-[#fe80b6] hover:to-[#ea6743] transition-colors duration-300 transform"
+            className="inline-flex cursor-pointer justify-center items-center rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white text-lg py-2 px-6 font-bold hover:from-[#fe80b6] hover:to-[#ea6743] transition-colors duration-300 transform"
           >
             Devenir aide ménagère Wecasa
           </a>
