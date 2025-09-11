@@ -8,7 +8,7 @@ import HouseMoving from '@/components/HouseKeeping/HouseMoving';
 import React from 'react';
 import TopArticles from '@/components/HouseKeeping/TopArticles';
 import BreadCrumb from '@/components/HomeCleaning/BreadCrumb';
-import About from '@/components/HomeCleaning/About';
+import AboutKeeping from '@/components/HouseKeeping/AboutKeeping';
 
 const HouseKeeping = () => {
     return (
@@ -18,7 +18,7 @@ const HouseKeeping = () => {
             <ServiceCard/>
             <Review data={KeepingReviewData}/>
             <HouseMoving/>
-            <About/>
+            <AboutKeeping/>
             <TopArticles/>
             <BreadCrumb/>
         </>

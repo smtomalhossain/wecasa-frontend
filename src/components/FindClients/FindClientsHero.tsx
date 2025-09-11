@@ -3,9 +3,12 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
+import { BsQuestionSquareFill, BsX } from 'react-icons/bs';
+import YourIncome from './YourIncome';
 
 const FindClientsHero = () => {
   const [hoursPerWeek, setHoursPerWeek] = useState<number>(21);
+  const [showModal, setShowModal] = useState(false);
 
   const averageHourly = 19.5; // € / h
   const monthlyEstimate = Math.round(averageHourly * hoursPerWeek * 4.2); // rough month calc
@@ -51,55 +54,109 @@ const FindClientsHero = () => {
 
           {/* Right: Simulator card */}
           <div className="w-full lg:w-[375px]">
-      <div className="rounded-2xl bg-gradient-to-t from-[#fbe2e9] to-[#f7c0ca] backdrop-blur p-5 sm:p-8">
-        <div className="text-sm flex items-center justify-between font-semibold text-gray-900 mb-3">
-          Vos disponibilités
-          <span className="font-medium text-gray-900">
-            <span className="font-bold">{hoursPerWeek}h </span>
-            par semaine
-          </span>
-        </div>
-        <input
-          type="range"
-          min={4}
-          max={40}
-          value={hoursPerWeek}
-          onChange={(e) => setHoursPerWeek(parseInt(e.target.value))}
-          className="w-full h-8 bg-pink-200 rounded-2xl appearance-none cursor-pointer slider"
-          style={{
-            background: `linear-gradient(to right, #2f2f2f 0%, #2f2f2f ${(hoursPerWeek - 4) / (40 - 4) * 100}%, #dfb1c0 ${(hoursPerWeek - 4) / (40 - 4) * 50}%, #dfb1c0 100%)`,
-          }}
-        />
-
-        <div className="mt-3 rounded-xl bg-gradient-to-r border border-black from-[#ea6743] to-[#fe80b6] text-white p-5">
-          <div className="text-sm uppercase font-bold tracking-wide opacity-90 text-black">
-            Votre simulation
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-4 items-end">
-            <div>
-              <div className="text-sm text-black">En moyenne</div>
-              <div className="text-3xl font-extrabold text-black">
-                {averageHourly.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-                <span className="text-black align-top ml-1">€/h</span>
+            <div className="rounded-2xl bg-gradient-to-t from-[#fbe2e9] to-[#f7c0ca] backdrop-blur p-5 sm:p-8">
+              <div className="text-sm flex items-center justify-between font-semibold text-gray-900 mb-3">
+                Vos disponibilités
+                <span className="font-medium text-gray-900">
+                  <span className="font-bold">{hoursPerWeek}h </span>
+                  par semaine
+                </span>
               </div>
-            </div>
-            <div className="text-right">
-              <div className="text-sm text-black">soit jusqu’à</div>
-              <div className="text-3xl font-extrabold text-black">
-                {Math.round(monthlyEstimate).toLocaleString('fr-FR')}
-                <span className="text-base align-top ml-1 text-black">€/mois</span>
+              <input
+                type="range"
+                min={4}
+                max={40}
+                value={hoursPerWeek}
+                onChange={(e) => setHoursPerWeek(parseInt(e.target.value))}
+                className="w-full h-8 bg-pink-200 rounded-2xl appearance-none cursor-pointer slider"
+                style={{
+                  background: `linear-gradient(to right, #2f2f2f 0%, #2f2f2f ${(hoursPerWeek - 4) / (40 - 4) * 100}%, #dfb1c0 ${(hoursPerWeek - 4) / (40 - 4) * 50}%, #dfb1c0 100%)`,
+                }}
+              />
+
+              <div className="relative mt-3 rounded-xl bg-gradient-to-r border border-black from-[#ea6743] to-[#fe80b6] text-white p-5">
+              <div className="">
+                  <p className='text-[13px] uppercase font-bold tracking-wide opacity-90 text-black'>Votre simulation</p>
+                  <span className='absolute top-2 right-2 cursor-pointer ' onClick={() => setShowModal(true)}>
+                  <BsQuestionSquareFill className='rounded-full opacity-50'/>
+
+                  </span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-4 items-end">
+                  <div>
+                    <div className="text-sm text-black">En moyenne</div>
+                    <div className="text-3xl font-extrabold text-black">
+                      {averageHourly.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                      <span className="text-black align-top ml-1">€/h</span>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-sm text-black">soit jusqu’à</div>
+                    <div className="text-3xl font-extrabold text-black">
+                      {Math.round(monthlyEstimate).toLocaleString('fr-FR')}
+                      <span className="text-base align-top ml-1 text-black">€/mois</span>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <button className="mt-6 w-full inline-flex cursor-pointer justify-center items-center rounded-full bg-gray-800 text-white text-lg py-3 px-6 font-bold hover:bg-gray-900 transition">
+                M’inscrire gratuitement
+              </button>
             </div>
           </div>
+          
         </div>
 
-        <button className="mt-6 w-full inline-flex cursor-pointer justify-center items-center rounded-full bg-gray-800 text-white text-lg py-3 px-6 font-bold hover:bg-gray-900 transition">
-          M’inscrire gratuitement
-        </button>
       </div>
-    </div>
+      <YourIncome />
+
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-start p-4 ">
+          <div className="relative w-full max-w-5xl h-60 mx-auto rounded-3xl overflow-hidden shadow-2xl bg-white"
+               onClick={(e) => e.stopPropagation()}
+               >
+            {/* Close Button */}
+            <button
+              onClick={() => setShowModal(false)}
+              className="absolute top-4 right-4 p-2 border-1 cursor-pointer bg-white rounded-full text-gray-500 hover:text-gray-900 transition-colors duration-200 focus:outline-none"
+            >
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+
+            <div className="p-4 flex flex-col items-center text-left">
+              {/* Title */}
+              <h2 className="text-[20px] text-center font-bold text-gray-800 mb-4 w-full">
+                Votre simulation
+              </h2>
+
+              {/* Info Message Box */}
+              <div className="w-full bg-[#F7EDDB] rounded-xl p-2 mb-2 flex items-center space-x-3">
+              <svg className="w-4 h-4"  viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" ><path d="M512 1024c282.624 0 512-229.376 512-512s-229.376-512-512-512c-282.624 0-512 229.376-512 512s229.376 512 512 512zM512 256c28.16 0 51.2 23.040 51.2 51.2v204.8c0 28.16-23.040 51.2-51.2 51.2s-51.2-23.040-51.2-51.2v-204.8c0-28.16 23.040-51.2 51.2-51.2zM460.8 665.6h102.4v102.4h-102.4v-102.4z" className="sc-be7368bf-1 hLMzQw"></path></svg>
+                <p className="text-[13px]  text-black">La simulation mensuelle est un montant maximal et ne constitue en rien un engagement</p>
+              </div>
+
+              {/* Main Content */}
+              <p className="text-[15px] text-gray-600 leading-relaxed mb-2 w-full">Le total mensuel de votre simulation est calculé en considérant que vos disponibilités seraient entièrement remplies de sessions Wecasa.</p>
+
+              {/* Action Button */}
+              <button
+                onClick={() => setShowModal(false)}
+                className="px-8 py-3 cursor-pointer rounded-full text-white font-bold transition-all duration-300 transform hover:scale-105 shadow-lg"
+                style={{
+                  background: 'linear-gradient(90deg, #FF6F4E 0%, #FF2E6A 100%)',
+                }}
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+
         </div>
-      </div>
+      )}
+      
     </section>
   );
 }

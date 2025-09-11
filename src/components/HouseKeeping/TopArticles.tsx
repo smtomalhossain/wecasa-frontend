@@ -35,9 +35,9 @@ const TopArticles = () => {
     return (
         <PageLayout>
             <div className="bg-white">
-                <h2 className="text-3xl font-black text-gray-800 mb-8">Top articles ménage</h2>
+                <h2 className="text-3xl font-black text-gray-800 mb-4">Top articles ménage</h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:gap-8">
+                <div className="grid grid-cols-1 px-4 md:grid-cols-2 lg:gap-8">
                     {/* Left Column */}
                     <div className="">
                         {articles.slice(0, 5).map((article, index) => (
@@ -46,7 +46,7 @@ const TopArticles = () => {
                                     <span className={`text-4xl font-black ${getNumberColor(index)}`}>
                                         {index + 1}
                                     </span>
-                                    <Link href="/" className="text-gray-800 text-sm font-bold leading-relaxed">
+                                    <Link href="/" className="text-gray-800 text-[15px] font-bold leading-relaxed">
                                         {article}
                                     </Link>
                                 </div>

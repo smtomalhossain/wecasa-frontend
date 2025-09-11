@@ -38,7 +38,7 @@ const HouseMoving = () => {
                   <li key={`${colIdx}-${idx}`}>
                     <a
                       href="#"
-                      className="text-gray-900 underline hover:text-orange-500 transition-colors duration-200 font-medium"
+                      className="text-gray-900 underline text-[15px] transition-colors duration-200 font-medium"
                     >
                       {item}
                     </a>
