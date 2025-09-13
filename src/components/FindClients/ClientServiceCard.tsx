@@ -52,7 +52,7 @@ const ClientServiceCards = () => {
         <div className="mt-12">
           <a
             href="#"
-            className="inline-flex cursor-pointer justify-center items-center rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white text-lg py-2.5 px-8 font-bold hover:from-[#fe80b6] hover:to-[#ea6743] transition-colors duration-300 transform"
+            className="hidden lg:inline-flex cursor-pointer justify-center items-center rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white text-lg py-2.5 px-8 font-bold hover:from-[#fe80b6] hover:to-[#ea6743] transition-colors duration-300 transform"
           >
             Devenir aide ménagère Wecasa
           </a>

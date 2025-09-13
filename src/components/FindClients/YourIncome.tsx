@@ -9,7 +9,7 @@ const YourIncome = () => {
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-4 lg:gap-6">
           {/* Card 1 */}
-          <div className="p-6 md:p-8 bg-white rounded-2xl shadow-[0px_0.133333rem_1.33333rem_rgba(47,47,47,0.06)]">
+          <div className="p-6 md:p-8 bg-white rounded-2xl shadow-[0_4px_20px_0_rgba(0,0,0,0.06)]">
             {/* Icon in top-left corner */}
             <div className='py-4'>
               <span className='text-4xl '>💸</span>
