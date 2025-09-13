@@ -34,8 +34,8 @@ export default function StepFour() {
                 className={`
                   flex items-center justify-center w-full h-full p-4 rounded-md text-center font-medium
                   ${isActive
-                    ? "border-3 border-red-400"
-                    : "shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] text-gray-700"
+                    ? "border-3 border-red-400 hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]"
+                    : "shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)] text-gray-700"
                   }
                 `}
               >

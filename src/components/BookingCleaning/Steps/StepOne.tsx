@@ -20,13 +20,13 @@ export default function StepOne() {
   return (
     <div className="bg-white rounded-xl">
       {/* Label */}
-      <h2 className="text-2xl font-bold text-gray-900 mb-4">
+      <h1 className="text-[26px] font-black mb-4 text-left text-gray-800">
         Où aura lieu votre ménage ?
-      </h2>
+      </h1>
 
       {/* Helper text with icon */}
-      <div className="flex items-start text-gray-600 mb-4">
-        <p className="text-sm">
+      <div className="flex items-start text-gray-900 mb-4">
+        <p className="text-[15px]">
           🕵️ Votre adresse nous permet de trouver les aides ménagères proches de chez vous.
         </p>
       </div>

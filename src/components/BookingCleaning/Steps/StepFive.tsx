@@ -7,7 +7,9 @@ import { TbInfoOctagonFilled } from "react-icons/tb";
 
 
 export default function StepFive() {
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [selectedOption, setSelectedOption] = useState<string | null>(
+    StepFiveData[StepFiveData.length - 1].id
+  );
 
   const toggleOption = (id: string) => {
     if (selectedOption === id) {
@@ -34,8 +36,8 @@ export default function StepFive() {
               className={`
                 flex items-center justify-between p-4 rounded-md text-gray-800
                 ${selectedOption === option.id
-                  ? "bg-white inline-block border-3 border-orange-400 shadow-md"
-                  : "inline-block shadow-[0_4px_20px_0_rgba(0,0,0,0.06)]"
+                  ? "bg-white inline-block border-3 hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)] border-orange-400 shadow-md"
+                  : "inline-block shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]"
                 }
               `}
             >

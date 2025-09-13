@@ -75,7 +75,7 @@ export default function CalendarComponent() {
   })();
 
   return (
-    <div className="flex flex-col items-center justify-center">
+    <div className="flex flex-col items-center justify-center mb-20">
       <h1 className="text-[26px] font-extrabold mb-3 text-gray-800 self-start">
         Date de votre première session
       </h1>
@@ -123,15 +123,14 @@ export default function CalendarComponent() {
         </div>
       </div>
 
-      <div className="w-full max-w-lg mt-8 text-center text-sm text-gray-700 leading-relaxed">
+      <div className="w-full max-w-lg mt-5 text-center text-[15px] text-gray-700 leading-relaxed">
         <p>
-          <span className="font-bold">
-            Première session le {activeDate} {monthNames[currentMonth]} {currentYear},
-          </span>
-          <br />
+          <p className="font-bold">
+            <span className="font-normal">Première session le</span> {activeDate} {monthNames[currentMonth]} {currentYear},
+          </p>
           puis un <span className="font-bold">samedi</span> sur quatre.
         </p>
-        <p className="mt-2 text-gray-500">
+        <p className=" text-gray-500">
           Les dates de prestation sont modifiables par la suite.
         </p>
       </div>

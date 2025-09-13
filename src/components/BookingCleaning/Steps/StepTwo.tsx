@@ -22,8 +22,8 @@ export default function StepTwo() {
         return (
           <div
             key={service.id}
-            className={`relative rounded-xl bg-white p-4 shadow-sm transition cursor-pointer
-              ${isActive ? "border-3 border-red-400" : "shadow-[0_4px_20px_0_rgba(0,0,0,0.06)]"}
+            className={`relative rounded-xl bg-white p-4  transition cursor-pointer
+              ${isActive ? "border-3 border-red-400 hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]" : "shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]"}
             `}
             onClick={() => toggleCard(service.id)}
           >

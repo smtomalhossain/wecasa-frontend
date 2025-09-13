@@ -47,10 +47,10 @@ export default function StepEight() {
                 flex flex-col items-center justify-center p-2 rounded-lg cursor-pointer
                 transition-all duration-200 ease-in-out border
                 ${isPrimary
-                  ? 'bg-gradient-to-r from-orange-400 to-pink-500 border-transparent text-white shadow-md'
+                  ? 'bg-gradient-to-r from-orange-400 to-pink-500 border-transparent text-white shadow-md hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]'
                   : isSecondary
-                    ? 'bg-white border-3 border-orange-400 shadow'
-                    : 'bg-white border-gray-200 text-gray-800 hover:border-gray-300'
+                    ? 'bg-white border-3 border-orange-400 shadow hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]'
+                    : 'bg-white border-gray-200 text-gray-800 hover:border-gray-300 hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]'
                 }
               `}
             >

@@ -21,7 +21,7 @@ export default function StepThree() {
               onClick={() => setSelected(option.text)}
               className={`
                 relative p-2 rounded-lg shadow-lg cursor-pointer 
-                ${selected === option.text ? "border-3 inline-block border-red-400" : 'inline-block shadow-[0_4px_20px_0_rgba(0,0,0,0.06)]0'}
+                ${selected === option.text ? "border-3 inline-block border-red-400 hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]" : 'inline-block shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_-2px_rgba(0,0,0,0.15)]'}
                 }
               `}
             >
