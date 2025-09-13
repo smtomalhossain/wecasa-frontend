@@ -76,11 +76,11 @@ export default function CalendarComponent() {
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <h1 className="text-[26px] font-extrabold mb-8 text-gray-800 self-start">
+      <h1 className="text-[26px] font-extrabold mb-3 text-gray-800 self-start">
         Date de votre première session
       </h1>
 
-      <div className="bg-white rounded-lg shadow-lg p-6 w-full">
+      <div className="bg-white rounded-lg shadow-[0_4px_20px_0_rgba(0,0,0,0.06)] p-6 w-full">
         <div className="flex justify-between items-center mb-6">
           <button onClick={handlePrevMonth} className="text-black transition-colors">
             <IoIosArrowDropleft className="w-9 h-9 cursor-pointer" />

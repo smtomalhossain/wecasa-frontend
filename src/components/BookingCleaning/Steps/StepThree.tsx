@@ -1,24 +1,21 @@
 "use client";
 
+import { StepThreeData } from '@/assets/data/booking-cleaning/data';
 import { useState } from 'react';
 
-const options = [
-  { text: '1 fois par semaine', popular: true },
-  { text: '1 fois toutes les deux semaines', popular: false },
-  { text: '1 fois par mois', popular: false },
-];
+
 
 export default function StepThree() {
-  const [selected, setSelected] = useState(options[0].text);
+  const [selected, setSelected] = useState(StepThreeData[0].text);
 
   return (
     <>
-      <div className="flex flex-col items-start justify-center bg-white">
+      <div className="flex flex-col items-start justify-center bg-white mb-20">
         <h1 className="text-[26px] font-black mb-4 text-start text-gray-800">
           Choisissez la fréquence de vos sessions
         </h1>
         <div className="w-full max-w-sm space-y-4">
-          {options.map((option) => (
+          {StepThreeData.map((option) => (
             <div
               key={option.text}
               onClick={() => setSelected(option.text)}

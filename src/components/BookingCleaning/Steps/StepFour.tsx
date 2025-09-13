@@ -1,23 +1,12 @@
 "use client";
 
+import { StepFourData } from "@/assets/data/booking-cleaning/data";
 import { useState } from "react";
 import { TbInfoOctagonFilled } from "react-icons/tb";
 
-// Time options
-const timeOptions = [
-  { text: "2h", recommended: false },
-  { text: "2h30", recommended: false },
-  { text: "3h", recommended: true },
-  { text: "3h30", recommended: false },
-  { text: "4h", recommended: false },
-  { text: "4h30", recommended: false },
-  { text: "5h", recommended: false },
-  { text: "6h", recommended: false },
-  { text: "7h", recommended: false },
-];
 
 export default function StepFour() {
-  const [selectedTime, setSelectedTime] = useState(timeOptions[2].text);
+  const [selectedTime, setSelectedTime] = useState(StepFourData[2].text);
 
   return (
     <div className="flex flex-col items-center justify-center bg-white">
@@ -26,9 +15,9 @@ export default function StepFour() {
       </h1>
 
       <div className="grid grid-cols-3 lg:grid-cols-5 gap-4 w-full mb-8">
-        {timeOptions.map((option) => {
+        {StepFourData.map((option) => {
           const isActive = selectedTime === option.text;
-          const showGradient = option.recommended && !isActive && selectedTime === timeOptions[2].text; // recommended + default active
+          const showGradient = option.recommended && !isActive && selectedTime === StepFourData[2].text; // recommended + default active
 
           return (
             <div

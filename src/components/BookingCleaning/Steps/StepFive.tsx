@@ -1,33 +1,10 @@
 "use client";
 
+import { StepFiveData } from "@/assets/data/booking-cleaning/data";
 import Image from "next/image";
 import { useState } from "react";
 import { TbInfoOctagonFilled } from "react-icons/tb";
 
-interface Option {
-  id: string;
-  text: string;
-  price: string;
-  image: string;
-  recommended: boolean;
-}
-
-const supplementaryOptions: Option[] = [
-  {
-    id: "ironing",
-    text: "Repassage",
-    price: "+2 €/h",
-    image: "/images/booking-cleaning/ironing.svg",
-    recommended: false,
-  },
-  {
-    id: "cleaning_products",
-    text: "Produits ménagers",
-    price: "+3 €/h",
-    image: "/images/booking-cleaning/products-.svg",
-    recommended: true,
-  },
-];
 
 export default function StepFive() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -41,13 +18,13 @@ export default function StepFive() {
   };
 
   return (
-    <div className=" bg-white">
+    <div className=" bg-white mb-20">
       <h1 className="text-[26px] font-black mb-4 text-left text-gray-800">
         Avez-vous des besoins supplémentaires ?
       </h1>
 
       <div className="w-full space-y-4 mb-4">
-        {supplementaryOptions.map((option) => (
+        {StepFiveData.map((option) => (
           <div
             key={option.id}
             onClick={() => toggleOption(option.id)}

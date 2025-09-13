@@ -1,79 +1,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import BookingButton from "../StepButton";
+import { StepTwoData } from "@/assets/data/booking-cleaning/data";
 
-const services = [
-  {
-    id: 1,
-    title: "Ménage régulier classique",
-    image: "/images/booking-cleaning/choose-1.webp",
-    price: "29,90 €/h",
-    discountedPrice: "29,90 €/h",
-    afterCredit: "13,45 €/h",
-    afterCreditTitle: "après crédit d'impôt",
-    description: [
-      "Sans engagement, arrêtez ou mettez en pause à tout moment sans frais",
-      "Le même professionnel à chaque fois, que vous validez après la 1ère session",
-      "Nettoyage des vitres inclus",
-      "Repassage en option",
-    ],
-    popular: true,
-  },
-  {
-    id: 2,
-    title: "Ménage ponctuel classique",
-    image: "/images/booking-cleaning/choose-2.webp",
-    price: "29,90 €/h",
-    afterCredit: "13,45 €/h",
-    afterCreditTitle: "après crédit d'impôt",
-    description: [
-      "Pour une seule session",
-      "Nettoyage des vitres inclus",
-      "Repassage en option",
-    ],
-  },
-  {
-    id: 3,
-    title: "Grand nettoyage",
-    image: "/images/booking-cleaning/choose-3.webp",
-    price: "32,90 €/h",
-    afterCredit: "14,45 €/h",
-    afterCreditTitle: "après crédit d'impôt",
-    description: [
-      "Pour un nettoyage de printemps",
-      "Nettoyage des vitres inclus",
-      "Fourniture des produits ménagers en option",
-    ],
-  },
-  {
-    id: 4,
-    title: "Ménage état des lieux",
-    image: "/images/booking-cleaning/choose-4.webp",
-    price: "32,90 €/h",
-    afterCredit: "16,45 €/h",
-    afterCreditTitle: "après crédit d'impôt",
-    description: [
-      "Pour le grand ménage d’un logement vide d’affaires personnelles",
-      "Nettoyage des vitres inclus",
-      "Fourniture des produits ménagers en option",
-    ],
-  },
-  // baki services
-];
+
 
 export default function StepTwo() {
-  const [activeCard, setActiveCard] = useState(services[0].id); // first card active by default
+  const [activeCard, setActiveCard] = useState(StepTwoData[0].id); // first card active by default
 
   const toggleCard = (id: number) => {
     setActiveCard(id); // clicked card becomes active
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 mb-20">
       <h2 className="text-2xl font-black text-gray-900 mb-4">
         Choisissez votre ménage ✨
       </h2>
-      {services.map((service) => {
+      {StepTwoData.map((service) => {
         const isActive = activeCard === service.id;
         return (
           <div

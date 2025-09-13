@@ -1,32 +1,10 @@
 "use client";
 
+import { StepSixData } from "@/assets/data/booking-cleaning/data";
 import { useState } from "react";
-import { IconType } from "react-icons";
-import { FaBan } from "react-icons/fa";
-import { MdPets } from "react-icons/md";
 import { TbInfoOctagonFilled } from "react-icons/tb";
 
-interface Option {
-  id: string;
-  text: string;
-  icon: IconType;
-  recommended: boolean;
-}
 
-const supplementaryOptions: Option[] = [
-  {
-    id: "1",
-    text: "Oui et je les adore !",
-    icon: MdPets,
-    recommended: false,
-  },
-  {
-    id: "2",
-    text: "Non, aucun",
-    icon: FaBan,
-    recommended: true,
-  },
-];
 
 export default function StepSix() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -46,7 +24,7 @@ export default function StepSix() {
       </h1>
 
       <div className="w-full space-y-4 mb-4">
-        {supplementaryOptions.map((option) => (
+        {StepSixData.map((option) => (
           <div
             key={option.id}
             onClick={() => toggleOption(option.id)}

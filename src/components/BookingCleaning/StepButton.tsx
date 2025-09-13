@@ -17,7 +17,7 @@ const BookingButton = () => {
                         </div>
                         <button
 
-                            className="w-f[40px]  cursor-pointer sm:w-auto rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white font-bold px-8 py-3 transition hover:from-[#fe80b6] hover:to-[#ea6743]"
+                            className="w-90px] cursor-pointer sm:w-auto rounded-full bg-gradient-to-r from-[#ea6743] to-[#fe80b6] text-white font-bold px-4 py-3 transition hover:from-[#fe80b6] hover:to-[#ea6743]"
                         >
                             C’est parti !
                         </button>
