@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import PageLayout from "@/components/layout/PageLayout";
+import Image from 'next/image';
 
 const VideoSection = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -20,7 +21,9 @@ const VideoSection = () => {
             <div className="aspect-w-16 aspect-h-9 relative" style={{paddingBottom: '56.25%'}}>
               {/* YouTube Thumbnail - Hidden when playing */}
               {!isPlaying && (
-                <img
+                <Image
+                  width={1000}
+                  height={1000}
                   src="/images/video-section/sddefault.jpg"
                   alt="YouTube Video Thumbnail"
                   className="absolute top-0 left-0 w-full h-full object-cover"

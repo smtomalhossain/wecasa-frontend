@@ -3,7 +3,7 @@
 import Link from "next/link";
 import PageLayout from "@/components/layout/PageLayout";
 
-const HeroSection = () => {
+const HomeHeroSection = () => {
   return (
     <section className="w-full min-h-[28.667rem]
     bg-[url('https://www.wecasa.fr/packs/media/images/home/cover-mobile@2x-145ee3792cde182fd70d28f2fce87669.jpg')] bg-no-repeat bg-bottom bg-[length:contain] bg-[#f7eddb]
@@ -29,4 +29,4 @@ const HeroSection = () => {
   );
 };
 
-export default HeroSection;
+export default HomeHeroSection;

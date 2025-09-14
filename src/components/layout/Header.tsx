@@ -7,7 +7,7 @@ import HoverModal from "../Home/HovelModal";
 import { hoverContents, MenuItems } from "@/assets/menuData";
 import { MenuIcon } from "@/assets/data";
 import { IoCloseSharp } from "react-icons/io5";
-import MobileMenu from "../Home/MobileMenu";
+import MobileMenuOverlay from "./MobileMenuOverlay";
 
 const Navbar = () => {
   const [activeItem, setActiveItem] = useState<string | null>(null);
@@ -54,7 +54,7 @@ const Navbar = () => {
 
 
       {/* Navbar */}
-      <nav className="relative lg:h-[95px] h-[60px] flex items-center justify-between max-w-[1161px] mx-auto px-[0.5rem] py-4 bg-white text-gray-900 transition-all ">
+      <nav className="relative lg:h-[95px] h-[60px] flex items-center justify-between max-w-[1161px] mx-auto px-[0.5rem] py-4 bg-white text-gray-900 transition-all border-b border-gray-200 ">
         {/* Logo */}
 
         <div className="flex items-center gap-6">
@@ -74,7 +74,7 @@ const Navbar = () => {
                 >
                   {/* Menu Link */}
                   <Link
-                    className="font-semibold text-[0.9rem] text-gray-600 tracking-wide hover:text-orange-500"
+                    className="font-semibold lg:text-[0.9rem] text-[0.8rem] text-gray-600 tracking-wide hover:text-orange-500"
                     href={item.link}
                   >
                     {item.title}
@@ -120,10 +120,10 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <div className="flex items-center xl:hidden gap-5">
 
-          <Link href="#" className=" text-sm font-semibold underline gap-2 cursor-pointer hover:text-orange-500">
+          <Link href="#" className=" text-sm font-medium underline gap-2 cursor-pointer hover:text-orange-500">
             Devenir pro
           </Link>
-          <Link href="#" className="font-semibold text-xl cursor-pointer hover:text-orange-500">
+          <Link href="#" className="font-medium text-xl cursor-pointer hover:text-orange-500">
             <FaUser />
           </Link>
 
@@ -132,7 +132,9 @@ const Navbar = () => {
             aria-label="menu-btn"
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="menu-btn inline-block xl:hidden active:scale-90 transition"
+            className={`menu-btn inline-block xl:hidden active:scale-90 transition-all duration-200 ${
+              isMenuOpen ? 'rotate-90' : 'rotate-0'
+            }`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -147,18 +149,17 @@ const Navbar = () => {
         </div>
 
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="mobile-menu absolute top-[70px] left-0 w-full bg-white shadow-sm p-6 lg:hidden">
-            <MobileMenu onClose={() => setIsMenuOpen(false)} />
-          </div>
-        )}
+        {/* Mobile Menu Overlay */}
+        <MobileMenuOverlay 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
       </nav>
       <div className=" xl:hidden flex justify-start border-t border-gray-200 overflow-x-auto snap-x snap-mandatory scroll-smooth [-webkit-overflow-scrolling-touch] [scrollbar-width:none] whitespace-nowrap scrollbar-none items-center bg-white p-2.5">
         {MenuItems.map((item, index) => (
           <ul key={index}>
             <li className="mr-4">
-              <Link className="font-semibold text-gray-600 text-[1.0rem]  leading-[1.3] hover:text-orange-500" href={item.link}>{item.title}</Link>
+              <Link className="font-medium text-gray-600 lg:text-[1.0rem] text-[0.9rem]  leading-[1.3] hover:text-orange-500" href={item.link}>{item.title}</Link>
             </li>
           </ul>
         ))}

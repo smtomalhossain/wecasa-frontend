@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "wecasa.fr",
+      },
+      {
+        protocol: "https",
         hostname: "randomuser.me",
       },
       {
