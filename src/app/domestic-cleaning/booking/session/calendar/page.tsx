@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 
 export default function BookingCalendarStep() {
   const { setSession, session } = useBookingStore();
-  const router = useRouter();
+  // const router = useRouter();
   const [currentMonth, setCurrentMonth] = useState(new Date(2025, 8, 1)); // September 2025
   const [selectedDate, setSelectedDate] = useState<string>(session?.date || '');
 
@@ -21,11 +21,11 @@ export default function BookingCalendarStep() {
     });
   };
 
-  const handleNext = () => {
-    if (selectedDate) {
-      router.push('/domestic-cleaning/booking/session/hour');
-    }
-  };
+  // const handleNext = () => {
+  //   if (selectedDate) {
+  //     router.push('/domestic-cleaning/booking/session/hour');
+  //   }
+  // };
 
   const handlePreviousMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1));

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 import Image from 'next/image';
 
@@ -62,7 +62,7 @@ const services = [
 export default function BookingServicesStep() {
   const { setService, service } = useBookingStore();
   const [selectedService, setSelectedService] = useState<string | null>(service?.id || null);
-  const router = useRouter();
+  // const router = useRouter();
 
   const handleServiceSelect = (serviceId: string) => {
     setSelectedService(serviceId);
@@ -73,18 +73,18 @@ export default function BookingServicesStep() {
     }
   };
 
-  const handleNext = () => {
-    const service = services.find(s => s.id === selectedService);
-    if (service) {
-      // Only go to scheduling if "Regular classic cleaning" is selected
-      if (service.id === "regular-classic") {
-        router.push('/domestic-cleaning/booking/scheduling');
-      } else {
-        // Skip scheduling for other services, go directly to duration
-        router.push('/domestic-cleaning/booking/duration');
-      }
-    }
-  };
+  // const handleNext = () => {
+  //   const service = services.find(s => s.id === selectedService);
+  //   if (service) {
+  //     // Only go to scheduling if "Regular classic cleaning" is selected
+  //     if (service.id === "regular-classic") {
+  //       router.push('/domestic-cleaning/booking/scheduling');
+  //     } else {
+  //       // Skip scheduling for other services, go directly to duration
+  //       router.push('/domestic-cleaning/booking/duration');
+  //     }
+  //   }
+  // };
 
   return (
     <>

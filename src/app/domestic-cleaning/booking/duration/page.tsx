@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 
 const durationOptions = [
@@ -19,7 +19,7 @@ const durationOptions = [
 export default function BookingDurationStep() {
   const { setDuration, duration } = useBookingStore();
   const [selectedDuration, setSelectedDuration] = useState<number | null>(duration?.hours || 6); // Default to 6 hours as shown in image
-  const router = useRouter();
+  // const router = useRouter();
 
   const handleDurationSelect = (hours: number) => {
     setSelectedDuration(hours);
@@ -27,11 +27,11 @@ export default function BookingDurationStep() {
     setDuration({ hours });
   };
 
-  const handleNext = () => {
-    if (selectedDuration) {
-      router.push('/domestic-cleaning/booking/options');
-    }
-  };
+  // const handleNext = () => {
+  //   if (selectedDuration) {
+  //     router.push('/domestic-cleaning/booking/options');
+  //   }
+  // };
 
   return (
     <>

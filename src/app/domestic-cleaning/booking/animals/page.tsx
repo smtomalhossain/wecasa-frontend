@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 import { MdPets } from 'react-icons/md';
 import { TbPawOff } from 'react-icons/tb';
@@ -9,7 +9,7 @@ import { IoIosInformationCircle } from 'react-icons/io';
 
 export default function BookingAnimalsStep() {
   const { animals, setAnimals } = useBookingStore();
-  const router = useRouter();
+  // const router = useRouter();
   const [selectedOption, setSelectedOption] = useState<'yes' | 'no' | null>(animals?.hasPets ? 'yes' : 'no');
 
   const handleOptionSelect = (option: 'yes' | 'no') => {
@@ -22,9 +22,9 @@ export default function BookingAnimalsStep() {
     });
   };
 
-  const handleNext = () => {
-    router.push('/domestic-cleaning/booking/session/calendar');
-  };
+  // const handleNext = () => {
+  //   router.push('/domestic-cleaning/booking/session/calendar');
+  // };
 
   return (
     <>

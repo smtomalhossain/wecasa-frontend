@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 
 const scheduleOptions = [
@@ -13,7 +13,7 @@ const scheduleOptions = [
 export default function BookingSchedulingStep() {
   const { setSchedule, schedule } = useBookingStore();
   const [selectedSchedule, setSelectedSchedule] = useState<string | null>(schedule?.frequency || null);
-  const router = useRouter();
+  // const router = useRouter();
 
   const handleScheduleSelect = (scheduleId: string) => {
     setSelectedSchedule(scheduleId);
@@ -21,11 +21,11 @@ export default function BookingSchedulingStep() {
     setSchedule({ frequency: scheduleId as 'weekly' | 'bi-weekly' | 'monthly' });
   };
 
-  const handleNext = () => {
-    if (selectedSchedule) {
-      router.push('/domestic-cleaning/booking/duration');
-    }
-  };
+  // const handleNext = () => {
+  //   if (selectedSchedule) {
+  //     router.push('/domestic-cleaning/booking/duration');
+  //   }
+  // };
 
   return (
     <>

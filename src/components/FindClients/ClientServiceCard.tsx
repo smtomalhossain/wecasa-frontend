@@ -31,7 +31,7 @@ const ClientServiceCards = () => {
             </div>
             <h3 className="text-[16px] font-bold text-black mb-2">Notre mission</h3>
             <p className="text-[15px] text-gray-900 leading-5">
-              Vous offrir la liberté de réinventer vos conditions de travail, en allégeant votre charge administrative. <strong className="text-black">Concentrez-vous sur l'essentiel : votre métier.</strong>
+              Vous offrir la liberté de réinventer vos conditions de travail, en allégeant votre charge administrative. <strong className="text-black">Concentrez-vous sur l&apos;essentiel : votre métier.</strong>
             </p>
           </div>
 

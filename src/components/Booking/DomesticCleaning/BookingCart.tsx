@@ -5,6 +5,7 @@ import { useBookingStore } from '@/stores/bookingStore';
 import { FaCartShopping, FaLocationDot } from 'react-icons/fa6';
 import { FaRegClock } from 'react-icons/fa';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 
 interface BookingCartProps {
   onNext?: () => void;
@@ -25,10 +26,10 @@ export default function BookingCart({
     schedule,
     session,
     cartTotal, 
-    taxCredit, 
-    finalTotal,
+    // taxCredit, 
+    // finalTotal,
     options,
-    animals 
+    animals
   } = useBookingStore();
 
   // Collapsible state for sections
@@ -53,7 +54,7 @@ export default function BookingCart({
     if (!timeString) return '';
     const [hours, minutes] = timeString.split(':');
     const hour = parseInt(hours);
-    const minute = parseInt(minutes);
+    // const minute = parseInt(minutes);
     
     if (hour === 0) {
       return `12:${minutes} AM`;
@@ -93,10 +94,12 @@ export default function BookingCart({
           {/* Character Illustration */}
           <div className="mb-6">
             <div className="w-20 h-20 mx-auto">
-              <img 
+              <Image 
                 src="/images/booking/booking-welcome-icon.svg" 
                 alt="Welcome character" 
                 className="w-full h-full object-contain"
+                width={80}
+                height={80}
               />
             </div>
           </div>
@@ -564,10 +567,12 @@ export default function BookingCart({
                 // Welcome State for Mobile
                 <div className="text-center py-8">
                   <div className="w-16 h-16 mx-auto mb-4">
-                    <img 
+                    <Image 
                       src="/images/booking/booking-welcome-icon.svg" 
                       alt="Welcome character" 
                       className="w-full h-full object-contain"
+                      width={80}
+                      height={80}
                     />
                   </div>
                   <div className="space-y-2">

@@ -1,27 +1,27 @@
 "use client";
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React from 'react';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 import { TbIroningFilled } from 'react-icons/tb';
 import { PiSprayBottleFill } from 'react-icons/pi';
 
 export default function BookingOptionsStep() {
   const { options, setOptions } = useBookingStore();
-  const router = useRouter();
-  const [isWecasaClubEnabled, setIsWecasaClubEnabled] = useState(false);
+  // const router = useRouter();
+  // const [isWecasaClubEnabled, setIsWecasaClubEnabled] = useState(false);
 
   const handleOptionChange = (key: keyof typeof options, value: boolean) => {
     setOptions({ ...options, [key]: value });
   };
 
-  const handleNext = () => {
-    router.push('/domestic-cleaning/booking/animals');
-  };
+  // const handleNext = () => {
+  //   router.push('/domestic-cleaning/booking/animals');
+  // };
 
-  const toggleWecasaClub = () => {
-    setIsWecasaClubEnabled(!isWecasaClubEnabled);
-  };
+  // const toggleWecasaClub = () => {
+  //   setIsWecasaClubEnabled(!isWecasaClubEnabled);
+  // };
 
   return (
     <>

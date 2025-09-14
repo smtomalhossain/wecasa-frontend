@@ -18,7 +18,7 @@ interface BookingLayoutProps {
 
 export default function BookingLayout({ 
   children, 
-  showBottomNavigation = false, 
+  showBottomNavigation: _showBottomNavigation = false, 
   onNext, 
   nextDisabled = false, 
   nextButtonText = "Following" 

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
-import { BsQuestionSquareFill, BsX } from 'react-icons/bs';
+import { BsQuestionSquareFill } from 'react-icons/bs';
 import YourIncome from './YourIncome';
 
 const FindClientsHero = () => {

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
   
 export interface AboutCardData {
@@ -46,29 +47,29 @@ export const AboutCardsData: AboutCardData[] = [
         {PartnerLinkData.map((item, index) => (
           <div className="px-6" key={index}>
             <li className="underline text-black text-[15px] font-medium">
-              <a href={item.link}>{item.title}</a>
+              <Link href={item.link}>{item.title}</Link>
             </li>
           </div>
         ))}
         <li className=" text-black text-[15px] px-6 font-medium">
-          <a href="/">...</a>
+          <Link href="/">...</Link>
         </li>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-4 mt-3">
           Les{" "}
-          <a className="font-medium text-black underline cursor-pointer">
+          <Link className="font-medium text-black underline cursor-pointer" href="/">
             aides ménagères
-          </a>{" "}
+          </Link>{" "}
           sont un atout considérable au quotidien. Elles nous permettent de
-          gagner du temps, dans une vie à 100 à l'heure, à devoir gérer la vie
+          gagner du temps, dans une vie à 100 à l&apos;heure, à devoir gérer la vie
           professionnelle, notre moitié et nos enfants. Quitter le travail à 19
-          heures, courir le mercredi après-midi pour emmener l'aîné au sport et
+          heures, courir le mercredi après-midi pour emmener l&apos;aîné au sport et
           le cadet à la musique, gérer les courses et les devoirs, etc.
           Difficile d'être un(e) super-héros !
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-4">
-          Les hommes ou femmes de ménage sont d'une aide incroyable car ils
+          Les hommes ou femmes de ménage sont d&apos;une aide incroyable car ils
           prennent avec brio le relais de toutes les tâches ménagères. Peur de
           confier votre intérieur ? Misez sur Wecasa ! Les{" "}
           <strong className="text-black">fées du logis Wecasa ménage </strong>{" "}
@@ -81,19 +82,19 @@ export const AboutCardsData: AboutCardData[] = [
           <strong className="text-black">
             femme de ménage à domicile.
           </strong>{" "}
-          Pourtant, leurs prestations s'adressent bel et bien à tout le monde.
+          Pourtant, leurs prestations s&apos;adressent bel et bien à tout le monde.
           Que vous soyez jeune actif, une famille monoparentale ou nombreuse,
           dites oui au ménage réalisé par un professionnel et osez confier
           votre{" "}
-          <a
+          <Link
             className="underline font-medium cursor-pointer text-black"
-            href=""
+            href="/"
           >
             repassage à domicile
-          </a>{" "}
+          </Link>{" "}
           à une aide ménagère. Soyez rassurés, les personnes organisées font
           aussi régulièrement appel à des hommes ou femmes de ménage compétents
-          pour s'occuper de leur intérieur.
+          pour s&apos;occuper de leur intérieur.
         </p>
       </>
     ),
@@ -104,20 +105,20 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          En passant par Wecasa, vous bénéficiez d'un <a className="text-black font-medium underline" href="">crédit d'impôt de 50 %</a> sur chaque prestation ménage. Toutes nos aide-ménagères sont déclarées Service à la Personne par la Direction Générale des Entreprises.
+          En passant par Wecasa, vous bénéficiez d'un <Link className="text-black font-medium underline" href="/">crédit d&apos;impôt de 50 %</Link> sur chaque prestation ménage. Toutes nos aide-ménagères sont déclarées Service à la Personne par la Direction Générale des Entreprises.
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Concrètement, vous retrouvez dans votre espace personnel une facture de chaque prestation ainsi qu'un reçu fiscal annuel indiquant le montant total dépensé et votre droit au crédit d'impôt. Idéal pour les allergiques à l'administratif !
+          Concrètement, vous retrouvez dans votre espace personnel une facture de chaque prestation ainsi qu&apos;un reçu fiscal annuel indiquant le montant total dépensé et votre droit au crédit d&apos;impôt. Idéal pour les allergiques à l&apos;administratif !
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Lors de votre déclaration de revenus, il est important de déclarer le montant des prestations achetées sur Wecasa Ménage durant l'année :
+          Lors de votre déclaration de revenus, il est important de déclarer le montant des prestations achetées sur Wecasa Ménage durant l&apos;année :
         </p>
 
         <div className="text-gray-800 leading-relaxed text-[15px] mb-3 pl-5">
           <ul className="list-disc pl-5">
             <li>
               <span>
-                Si vous êtes imposable, vous obtenez une réduction d'impôt de 50% du prix des prestations.
+                Si vous êtes imposable, vous obtenez une réduction d&apos;impôt de 50% du prix des prestations.
               </span>
             </li>
             <li>
@@ -127,7 +128,7 @@ export const AboutCardsData: AboutCardData[] = [
         </div>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          <strong className="text-black">NOUVEAU ! L'avance immédiate du crédit d'impôt est disponible.</strong> Vous pouvez y souscrire et vous ne payerez alors que 50% du montant de vos sessions ménage ! Comment cela se passe ? Le lendemain de chaque session l'URSSAF vous prélève de 50% du montant total (sous réserve d'éligibilité aux avantages fiscaux) et paie directement votre aide ménagère.
+          <strong className="text-black">NOUVEAU ! L&apos;avance immédiate du crédit d&apos;impôt est disponible.</strong> Vous pouvez y souscrire et vous ne payerez alors que 50% du montant de vos sessions ménage ! Comment cela se passe ? Le lendemain de chaque session l&apos;URSSAF vous prélève de 50% du montant total (sous réserve d&apos;éligibilité aux avantages fiscaux) et paie directement votre aide ménagère.
         </p>
       </>
     ),
@@ -138,10 +139,10 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          L'avantage de l'application femme de ménage Wecasa et du site Wecasa.fr est de proposer des prestations de <a className="text-black underline font-medium" href="">ménage ponctuelles</a> ou régulières. C'est le client qui choisit tout : fréquence, durée, rien n'est imposé ! Locataires ou propriétaires partout en France, profitez de prestations de repassage et/ou de ménage.
+          L&apos;avantage de l&apos;application femme de ménage Wecasa et du site Wecasa.fr est de proposer des prestations de <Link className="text-black underline font-medium" href="/">ménage ponctuelles</Link> ou régulières. C&apos;est le client qui choisit tout : fréquence, durée, rien n&apos;est imposé ! Locataires ou propriétaires partout en France, profitez de prestations de repassage et/ou de ménage.
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Pour une première session ménage, n'hésitez pas à faire la liste de ce dont vous avez besoin. Puis faites le tour des différentes pièces avec votre <strong className="text-black">aide ménagère.</strong> C'est indispensable la première fois pour un service efficace mais réaliste
+          Pour une première session ménage, n&apos;hésitez pas à faire la liste de ce dont vous avez besoin. Puis faites le tour des différentes pièces avec votre <strong className="text-black">aide ménagère.</strong> C&apos;est indispensable la première fois pour un service efficace mais réaliste
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
           Des idées de nettoyage appartement ou maison :
@@ -161,7 +162,7 @@ export const AboutCardsData: AboutCardData[] = [
             </li>
             <li>
               <span>
-                Nettoyage de la cuisine sans oublier l'électro-ménager
+                Nettoyage de la cuisine sans oublier l&apos;électro-ménager
               </span>
             </li>
             <li>
@@ -182,25 +183,25 @@ export const AboutCardsData: AboutCardData[] = [
           </ul>
         </div>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Pour une prestation ponctuelle, de nombreuses personnes optent pour les tâches qu'on a tendance à oublier… La femme de ménage à domicile répond présent pour assurer un ménage de printemps ! Les prestations régulières se concentrent plus sur les tâches du quotidien, pour profiter du lundi au dimanche d'une maison rangée et nettoyée. Oubliez les disputes avec votre moitié et les petites "guéguerres" liées à la <a className="text-black underline font-medium" href="">répartition des tâches ménagères !</a> 
+          Pour une prestation ponctuelle, de nombreuses personnes optent pour les tâches qu&apos;on a tendance à oublier… La femme de ménage à domicile répond présent pour assurer un ménage de printemps ! Les prestations régulières se concentrent plus sur les tâches du quotidien, pour profiter du lundi au dimanche d&apos;une maison rangée et nettoyée. Oubliez les disputes avec votre moitié et les petites &quot;guéguerres&quot; liées à la <Link className="text-black underline font-medium" href="/">répartition des tâches ménagères !</Link> 
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Et on en parle du <a className="text-black underline font-medium" href=""> ménage avant un état des lieux</a>  ? C'est un peu le cauchemar de toutes les personnes qui rendent une location ! Qui n'a jamais eu l'angoisse de ne pas revoir sa caution ? Pour mettre toutes les chances de son côté, optez pour une  <a className="text-black underline font-medium" href="">femme de ménage lors de votre déménagement</a>  pour réaliser un ménage à domicile complet en profondeur, des aérations au réfrigérateur.
+          Et on en parle du <Link className="text-black underline font-medium" href="/"> ménage avant un état des lieux</Link>  ? C&apos;est un peu le cauchemar de toutes les personnes qui rendent une location ! Qui n&apos;a jamais eu l&apos;angoisse de ne pas revoir sa caution ? Pour mettre toutes les chances de son côté, optez pour une  <Link className="text-black underline font-medium" href="/">femme de ménage lors de votre déménagement</Link>  pour réaliser un ménage à domicile complet en profondeur, des aérations au réfrigérateur.
         </p>
       </>
     ),
   },
   {
     id: "4",
-    title: "Pourquoi faire confiance à Wecasa dans le cadre d'un service de ménage à domicile ?",
+    title: "Pourquoi faire confiance à Wecasa dans le cadre d&apos;un service de ménage à domicile ?",
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Confier les clés de son domicile n'est pas toujours évident. Il ne
+          Confier les clés de son domicile n&apos;est pas toujours évident. Il ne
           s'agit pas de faire entrer le premier inconnu croisé sur votre chemin
-          pour faire votre ménage. Avant de se lancer dans l'aventure, il est
-          important d'être rassuré et en confiance. Pour que vous laissiez
+          pour faire votre ménage. Avant de se lancer dans l&apos;aventure, il est
+          important d&apos;être rassuré et en confiance. Pour que vous laissiez
           votre maison ou appartement les yeux fermés, Wecasa a mis au point un
           processus de sélection pointu et rigoureux.
         </p>
@@ -217,7 +218,7 @@ export const AboutCardsData: AboutCardData[] = [
             <li>
               <span>
                 Un agrément services à la personne donnant droit au crédit
-                d'impôt 50 %
+                d&apos;impôt 50 %
               </span>
             </li>
             <li>
@@ -233,16 +234,16 @@ export const AboutCardsData: AboutCardData[] = [
         </div>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          À l'instar de la garde d'enfants et des autres services Wecasa, les
+          À l&apos;instar de la garde d&apos;enfants et des autres services Wecasa, les
           prestations de ménage à domicile et de repassage sont assurés par
           Wecasa pour tous les dommages matériels et corporels. Vous pouvez
           souffler. Vous recherchez une femme de ménage pour un{" "}
-          <a
+          <Link
             className="underline font-medium text-black cursor-pointer"
-            href=""
+            href="/"
           >
             grand nettoyage appartement
-          </a>{" "}
+          </Link>{" "}
           ? Faites confiance à Wecasa et réservez votre session ménage !
         </p>
       </>
@@ -265,7 +266,7 @@ export const AboutCardsData: AboutCardData[] = [
               </span>
             </li>
             <li>
-              <span>L'assurance d'avoir les meilleurs hommes ou femmes de ménage grâce aux notes et aux avis des clients</span>
+              <span>L&apos;assurance d&apos;avoir les meilleurs hommes ou femmes de ménage grâce aux notes et aux avis des clients</span>
             </li>
             <li>
               <span>
@@ -289,12 +290,12 @@ export const AboutCardsData: AboutCardData[] = [
             </li>
             <li>
               <span>
-                Un crédit d'impôt de 50% sur votre facture
+                Un crédit d&apos;impôt de 50% sur votre facture
               </span>
             </li>
             <li>
               <span>
-                Pas de durée d'engagement
+                Pas de durée d&apos;engagement
               </span>
             </li>
           </ul>
@@ -310,13 +311,13 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-        Le prix d'une session ménage avec un pro Wecasa varie en fonction du temps qu'il faut pour nettoyer votre chez vous. Cela se base sur la taille de votre maison, le nombre de pièces et de l'état du logement.
+        Le prix d&apos;une session ménage avec un pro Wecasa varie en fonction du temps qu&apos;il faut pour nettoyer votre chez vous. Cela se base sur la taille de votre maison, le nombre de pièces et de l&apos;état du logement.
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-        On s'efforce de proposer un prix juste. Et grâce au crédit d'impôt et à son service d'avance immédiate, nous parvenons à proposer des tarifs abordables. Tout ça en rémunérant nos pros du dépoussiérage comme ils le méritent !
+        On s&apos;efforce de proposer un prix juste. Et grâce au crédit d&apos;impôt et à son service d&apos;avance immédiate, nous parvenons à proposer des tarifs abordables. Tout ça en rémunérant nos pros du dépoussiérage comme ils le méritent !
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-        Notre tarif horaire commence à 26,90 €/h, tarif qui est à diviser de moitié grâce au crédit d'impôt !
+        Notre tarif horaire commence à 26,90 €/h, tarif qui est à diviser de moitié grâce au crédit d&apos;impôt !
         </p>
         
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
@@ -331,7 +332,7 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Vous êtes à la recherche d'un service de ménage à domicile pour votre maison ou votre appartement ? Wecasa met un point d'honneur à proposer un site simple, clair et intuitif. Il y a aussi l'application Wecasa ménage idéale quand vous êtes sur votre téléphone.
+          Vous êtes à la recherche d&apos;un service de ménage à domicile pour votre maison ou votre appartement ? Wecasa met un point d&apos;honneur à proposer un site simple, clair et intuitif. Il y a aussi l&apos;application Wecasa ménage idéale quand vous êtes sur votre téléphone.
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
@@ -345,11 +346,11 @@ export const AboutCardsData: AboutCardData[] = [
             </li>
             <li>
               <span>
-                Préciser le nombre d'heures de ménage et la nature de la
+                Préciser le nombre d&apos;heures de ménage et la nature de la
               </span>
             </li>
             <li>
-              <span>Entrer son adresse et l'heure du rendez-vous souhaitée.</span>
+              <span>Entrer son adresse et l&apos;heure du rendez-vous souhaitée.</span>
             </li>
             <li>
               <span>
@@ -363,32 +364,32 @@ export const AboutCardsData: AboutCardData[] = [
             </li>
             <li>
               <span>
-                En cas de prestations régulières, n'hésitez pas à confier les clefs au professionnel (cela vous évitera d'être présent à chaque fois).
+                En cas de prestations régulières, n&apos;hésitez pas à confier les clefs au professionnel (cela vous évitera d&apos;être présent à chaque fois).
               </span>
             </li>
           </ol>
         </div>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Autre avantage : la liberté ! Vous n'êtes pas engagé avec Wecasa… Même dans le cas de prestations régulières. Vous avez la possibilité d'annuler les prestations sans frais jusqu'à 24 heures avant. Vous pouvez également choisir de changer de professionnel, d'ajouter des heures ou d'en supprimer. C'est vous qui décidez !
+          Autre avantage : la liberté ! Vous n&apos;êtes pas engagé avec Wecasa… Même dans le cas de prestations régulières. Vous avez la possibilité d&apos;annuler les prestations sans frais jusqu&apos;à 24 heures avant. Vous pouvez également choisir de changer de professionnel, d&apos;ajouter des heures ou d&apos;en supprimer. C&apos;est vous qui décidez !
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Les services Wecasa ménage-repassage sont disponibles dans toute la France. Il vous suffit d'entrer votre code postal pour savoir si des professionnels sont disponibles dans votre ville.
+          Les services Wecasa ménage-repassage sont disponibles dans toute la France. Il vous suffit d&apos;entrer votre code postal pour savoir si des professionnels sont disponibles dans votre ville.
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Découvrez <a className="underline font-medium text-black cursor-pointer" href="">comment préparer votre première prestation de ménage à domicile.</a>
+          Découvrez <Link className="underline font-medium text-black cursor-pointer" href="/">comment préparer votre première prestation de ménage à domicile.</Link>
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Besoin d'idées pour votre prochaine prestation de ménage-repassage à domicile ?
+          Besoin d&apos;idées pour votre prochaine prestation de ménage-repassage à domicile ?
         </p>
 
         <div className="text-gray-800 leading-relaxed text-[15px] mb-3 pl-5">
           {ServiceLinkData.map((item, index) => (
             <ul key={index} className="list-disc leading-5 pl-5">
               <li className="underline text-black text-[15px] font-medium">
-                <a href={item.link}>{item.title}</a>
+                <Link href={item.link}>{item.title}</Link>
               </li>
             </ul>
           ))}
@@ -403,7 +404,7 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          Vous avez une urgence ménage et vous cherchez une entreprise de ménage sérieuse pour un service rapide ? Optez pour Wecasa ! Réserver un service de ménage à domicile urgent n'a jamais été aussi simple. En quelques clics, nos professionnels interviennent rapidement pour faire briller votre intérieur, même en dernière minute.
+          Vous avez une urgence ménage et vous cherchez une entreprise de ménage sérieuse pour un service rapide ? Optez pour Wecasa ! Réserver un service de ménage à domicile urgent n&apos;a jamais été aussi simple. En quelques clics, nos professionnels interviennent rapidement pour faire briller votre intérieur, même en dernière minute.
         </p>
       </>
     ),

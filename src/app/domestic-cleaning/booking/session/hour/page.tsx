@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+// import { useRouter } from 'next/navigation';
 import { useBookingStore } from '@/stores/bookingStore';
 
 // Generate time slots from 07:00 to 22:00 in 30-minute intervals
@@ -29,7 +29,7 @@ const generateTimeSlots = () => {
 
 export default function BookingHourStep() {
   const { setSession, session } = useBookingStore();
-  const router = useRouter();
+  // const router = useRouter();
   const [selectedSlots, setSelectedSlots] = useState<string[]>(session?.timeSlot ? session.timeSlot.split(',') : []);
 
   const timeSlots = generateTimeSlots();
@@ -54,11 +54,11 @@ export default function BookingHourStep() {
     });
   };
 
-  const handleNext = () => {
-    if (selectedSlots.length > 0) {
-      router.push('/domestic-cleaning/booking/signup/option');
-    }
-  };
+  // const handleNext = () => {
+  //   if (selectedSlots.length > 0) {
+  //     router.push('/domestic-cleaning/booking/signup/option');
+  //   }
+  // };
 
   // Format date for display
   const formatDate = (dateString: string) => {
@@ -72,22 +72,22 @@ export default function BookingHourStep() {
   };
 
   // Format time for display
-  const formatTime = (timeString: string) => {
-    if (!timeString) return '';
-    const [hours, minutes] = timeString.split(':');
-    const hour = parseInt(hours);
-    const minute = parseInt(minutes);
-    
-    if (hour === 0) {
-      return `12:${minutes} AM`;
-    } else if (hour < 12) {
-      return `${hour}:${minutes} AM`;
-    } else if (hour === 12) {
-      return `12:${minutes} PM`;
-    } else {
-      return `${hour - 12}:${minutes} PM`;
-    }
-  };
+  // const formatTime = (timeString: string) => {
+  //   if (!timeString) return '';
+  //   const [hours, minutes] = timeString.split(':');
+  //   const hour = parseInt(hours);
+  //   const minute = parseInt(minutes);
+  //   
+  //   if (hour === 0) {
+  //     return `12:${minutes} AM`;
+  //   } else if (hour < 12) {
+  //     return `${hour}:${minutes} AM`;
+  //   } else if (hour === 12) {
+  //     return `12:${minutes} PM`;
+  //   } else {
+  //     return `${hour - 12}:${minutes} PM`;
+  //   }
+  // };
 
   return (
     <>
