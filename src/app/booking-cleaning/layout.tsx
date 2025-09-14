@@ -1,6 +1,6 @@
 "use client";
 import BookingButton from "@/components/BookingCleaning/StepButton";
-import BookingHeader from "@/components/BookingCleaning/BookingHeader";
+import BookingHeader from "@/components/layout/BookingHeader";
 import BookingSidebar from "@/components/BookingCleaning/BookingSidebar";
 import { useState } from "react";
 import StepOne from "@/components/BookingCleaning/Steps/StepOne";
