@@ -65,7 +65,7 @@ export const AboutCardsData: AboutCardData[] = [
           professionnelle, notre moitié et nos enfants. Quitter le travail à 19
           heures, courir le mercredi après-midi pour emmener l&apos;aîné au sport et
           le cadet à la musique, gérer les courses et les devoirs, etc.
-          Difficile d'être un(e) super-héros !
+          Difficile d&apos;être un(e) super-héros !
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-4">
@@ -74,7 +74,7 @@ export const AboutCardsData: AboutCardData[] = [
           confier votre intérieur ? Misez sur Wecasa ! Les{" "}
           <strong className="text-black">fées du logis Wecasa ménage </strong>{" "}
           assurent chaque jour des services de nettoyage avec succès. Quand on
-          y a goûté, difficile de s'en passer !
+          y a goûté, difficile de s&apos;en passer !
         </p>
 
         <p className="text-gray-800 leading-relaxed text-[15px] mb-4">
@@ -105,7 +105,7 @@ export const AboutCardsData: AboutCardData[] = [
     content: (
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
-          En passant par Wecasa, vous bénéficiez d'un <Link className="text-black font-medium underline" href="/">crédit d&apos;impôt de 50 %</Link> sur chaque prestation ménage. Toutes nos aide-ménagères sont déclarées Service à la Personne par la Direction Générale des Entreprises.
+          En passant par Wecasa, vous bénéficiez d&apos;un <Link className="text-black font-medium underline" href="/">crédit d&apos;impôt de 50 %</Link> sur chaque prestation ménage. Toutes nos aide-ménagères sont déclarées Service à la Personne par la Direction Générale des Entreprises.
         </p>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
           Concrètement, vous retrouvez dans votre espace personnel une facture de chaque prestation ainsi qu&apos;un reçu fiscal annuel indiquant le montant total dépensé et votre droit au crédit d&apos;impôt. Idéal pour les allergiques à l&apos;administratif !
@@ -199,7 +199,7 @@ export const AboutCardsData: AboutCardData[] = [
       <>
         <p className="text-gray-800 leading-relaxed text-[15px] mb-3">
           Confier les clés de son domicile n&apos;est pas toujours évident. Il ne
-          s'agit pas de faire entrer le premier inconnu croisé sur votre chemin
+          s&apos;agit pas de faire entrer le premier inconnu croisé sur votre chemin
           pour faire votre ménage. Avant de se lancer dans l&apos;aventure, il est
           important d&apos;être rassuré et en confiance. Pour que vous laissiez
           votre maison ou appartement les yeux fermés, Wecasa a mis au point un
