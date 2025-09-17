@@ -12,6 +12,6 @@ export interface HoverModalTypes {
   servicesTitle: string;
   services: {
     col: number;
-    items: (string | { text: string; highlight?: boolean })[];
+    items: (string | { text: string; highlight?: boolean; link?: string })[];
   }[];
 }

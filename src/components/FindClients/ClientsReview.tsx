@@ -31,9 +31,9 @@ const ClientsReview: React.FC<ReviewDataType> = ({ data })  => {
 
   return (
     <section className="text-gray-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:py-16 py-8">
         {/* Main Title Section */}
-        <div className="lg:text-center text-left mb-12">
+        <div className="lg:text-center text-left lg:mb-12 mb-8">
           <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
             +12 000 pros nous font déjà confiance
           </h2>

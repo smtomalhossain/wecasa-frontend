@@ -18,7 +18,7 @@ const HomeHeroSection = () => {
 
             <div className="mt-3 md:mt-5 text-center md:text-left">
 
-              <Link href="/" className="inline-flex  flex-row justify-center items-center text-center no-underline px-[1.067rem] py-[0.567rem] md:px-[1.333rem] md:py-[0.733rem] rounded-[33.333rem] font-medium cursor-pointer transition-all duration-300 ease-out text-white border-none bg-gradient-to-r from-orange-400 via-red-500 to-pink-500">
+              <Link href="/domestic-cleaning/booking" className="inline-flex  flex-row justify-center items-center text-center no-underline px-[1.067rem] py-[0.567rem] md:px-[1.333rem] md:py-[0.733rem] rounded-[33.333rem] font-medium cursor-pointer transition-all duration-300 ease-out text-white border-none bg-gradient-to-r from-orange-400 via-red-500 to-pink-500">
                 Réserver mon ménage
               </Link>
             </div>
