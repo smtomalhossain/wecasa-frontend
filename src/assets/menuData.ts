@@ -6,7 +6,7 @@ import { MenuItemTypes } from "./types";
 export const MenuItems: MenuItemTypes[] = [
   {
     title: "Ménage",
-    link: "/home-cleaning",
+    link: "/femme-menage-domicile",
   },
   {
     title: "Garde d'enfants",
@@ -35,13 +35,13 @@ export const hoverContents: Record<string, HoverModalProps> = {
   Ménage: {
     title: "Ménage sans engagement",
     buttonText: "Réserver mon ménage",
-    mainLink: { title: "Devenir aide ménagère Wecasa", link: "#" },
+    mainLink: { title: "Devenir aide ménagère Wecasa", link: "/pro/inscription-aide-menagere" },
     servicesTitle: "Les services ménage",
     services: [
       {
         col: 1,
         items: [
-          "Ménage état des lieux",
+          { text: "Ménage état des lieux", link: "/femme-menage-domicile/cat/menage-etat-des-lieux" },
           "Aide ménagère pour personne âgée",
           "Ménage ponctuel",
           "Ménage régulier",

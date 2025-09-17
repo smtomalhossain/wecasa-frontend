@@ -4,7 +4,7 @@ const YourIncome = () => {
   return (
     <div className="bg-white rounded-t-4xl sm:rounded-none py-6 lg:py-18">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-left text-gray-900 mb-12">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-center tracking-tight text-gray-900 lg:my-12 my-7">
           Réinventez vos conditions de travail
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-4 lg:gap-6">

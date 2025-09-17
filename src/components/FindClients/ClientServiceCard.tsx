@@ -5,9 +5,9 @@ import React from 'react';
 
 const ClientServiceCards = () => {
   return (
-    <section className="py-16">
+    <section className="lg:py-16 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight mb-12">
+        <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight lg:mb-12 mb-8">
           Wecasa au service des pros
         </h2>
 

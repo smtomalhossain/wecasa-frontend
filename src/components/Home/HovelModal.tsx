@@ -1,8 +1,11 @@
 import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface ServiceItem {
     text: string;
     highlight?: boolean;
+    link?: string;
 }
 
 interface ServiceColumn {
@@ -25,16 +28,22 @@ const HoverModal: React.FC<HoverModalProps> = ({
     servicesTitle,
     services,
 }) => {
+    const router = useRouter();
+
+    const handleBookingClick = () => {
+        router.push('/domestic-cleaning/booking');
+    };
     return (
         <div className="bg-white p-5 rounded-3xl w-[550px] mx-auto my-1 shadow-lg">
             {/* Header */}
             <div className="flex flex-col items-center text-center">
                 <h2 className="text-xl font-extrabold text-orange-500 mb-4">{title}</h2>
                 <button
+                    onClick={handleBookingClick}
                     className="px-6 py-3 font-semibold text-white rounded-full 
                      bg-gradient-to-r from-orange-500 to-pink-500 
                      transition-all duration-300 ease-in-out transform 
-                     hover:scale-105 hover:shadow-lg"
+                     hover:scale-105 hover:shadow-lg cursor-pointer"
                 >
                     {buttonText}
                 </button>
@@ -69,6 +78,15 @@ const HoverModal: React.FC<HoverModalProps> = ({
                             {col.items.map((item, i) =>
                                 typeof item === "string" ? (
                                     <li key={i}>{item}</li>
+                                ) : item.link ? (
+                                    <li key={i} className={item.highlight ? "text-orange-500 font-medium" : ""}>
+                                        <Link 
+                                            href={item.link}
+                                            className="hover:text-orange-500 transition-colors duration-200"
+                                        >
+                                            {item.text}
+                                        </Link>
+                                    </li>
                                 ) : (
                                     <li key={i} className={item.highlight ? "text-orange-500 font-medium" : ""}>
                                         {item.text}

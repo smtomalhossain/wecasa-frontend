@@ -53,7 +53,7 @@ const FindClientsHero = () => {
           </div>
 
           {/* Right: Simulator card */}
-          <div className="w-full lg:w-[375px]">
+          <div className="w-full lg:w-[375px] lg:mt-14 mt-6">
             <div className="rounded-2xl bg-gradient-to-t from-[#fbe2e9] to-[#f7c0ca] backdrop-blur p-5 sm:p-8">
               <div className="text-sm flex items-center justify-between font-semibold text-gray-900 mb-3">
                 Vos disponibilités
