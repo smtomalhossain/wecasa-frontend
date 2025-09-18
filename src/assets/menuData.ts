@@ -1,4 +1,4 @@
-import { HoverModalProps } from "@/components/Home/HovelModal";
+import { HoverModalProps } from "@/components/layout/HovelModal";
 import { MenuItemTypes } from "./types";
 
 

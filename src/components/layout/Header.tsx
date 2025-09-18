@@ -3,17 +3,19 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
-import HoverModal from "../Home/HovelModal";
+import HoverModal from "./HovelModal";
 import { hoverContents, MenuItems } from "@/assets/menuData";
 import { MenuIcon } from "@/assets/data";
 import { IoCloseSharp } from "react-icons/io5";
 import MobileMenuOverlay from "./MobileMenuOverlay";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [activeItem, setActiveItem] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false); // Start with false to prevent flash
   const [isClient, setIsClient] = useState(false);
+  const pathname = usePathname();
 
   // Handle client-side hydration
   useEffect(() => {
@@ -33,18 +35,20 @@ const Navbar = () => {
     <div className=" bg-white sticky w-full top-0 z-50">
       {/* Top Banner */}
       {isClient && bannerVisible && (
-        <div className="relative text-center font-medium py-3 bg-[rgb(234,102,63)] px-4 md:px-0">
-          <p className="text-sm flex items-center justify-center text-white font-bold gap-2 flex-wrap">
-            🔥 OFFRE SPÉCIALE : -25% sur votre première session ménage régulier avec le code RENTREE25
-            <span className="bg-white rounded-md px-2 py-1 text-black font-bold cursor-pointer">
-              Réserver mon ménage
-            </span>
-          </p>
+        <div className="relative text-left font-medium py-3 bg-[rgb(234,102,63)] px-4 md:px-0 space-y-2">
+          <div className=" mr-4 lg:mr-0 flex flex-col md:justify-center justify-start gap-2 md:flex-row md:items-center items-start">
+            <p className="text-sm flex items-center justify-center text-white font-bold flex-wrap">
+              🔥 OFFRE SPÉCIALE : -25% sur votre première session ménage régulier avec le code RENTREE25
+            </p>
+            <Link href="/domestic-cleaning/booking" className="bg-white rounded-md text-sm px-2 py-1 text-black font-bold cursor-pointer">
+             Réserver mon ménage
+            </Link>
+          </div>
 
           {/* Close Button */}
           <button
             onClick={handleBannerClose}
-            className="absolute top-2 md:top-1/2 right-2 md:right-4 text-white font-bold text-xl cursor-pointer hover:text-gray-200 transform md:-translate-y-1/2"
+            className="absolute  top-1 md:top-4 right-2 md:right-4 text-white font-bold text-xl cursor-pointer hover:text-gray-200 transform md:-translate-y-1/2"
             aria-label="Close banner"
           >
             <IoCloseSharp />
@@ -64,7 +68,7 @@ const Navbar = () => {
 
           {/* Desktop Menu */}
           <nav className="relative">
-            <ul className="hidden xl:flex items-center space-x-8">
+            <ul className="hidden xl:flex items-center space-x-4">
               {MenuItems.map((item) => (
                 <li
                   key={item.title}
@@ -74,8 +78,13 @@ const Navbar = () => {
                 >
                   {/* Menu Link */}
                   <Link
-                    className="font-semibold lg:text-[0.9rem] text-[0.8rem] text-gray-600 tracking-wide hover:text-orange-500"
+                    className={`font-semibold lg:text-[0.95rem] text-[0.8rem] tracking-wide hover:text-orange-500 rounded-md px-2 py-1 ${
+                      pathname && item.link !== "/" && pathname.startsWith(item.link)
+                        ? "bg-orange-500 text-white hover:text-gray-100"
+                        : "text-gray-600"
+                    }`}
                     href={item.link}
+                    onClick={() => setActiveItem(null)}
                   >
                     {item.title}
                   </Link>
@@ -90,7 +99,7 @@ const Navbar = () => {
                       onMouseEnter={() => setActiveItem(item.title)}
                       onMouseLeave={() => setActiveItem(null)}
                     >
-                      <HoverModal {...hoverContents[item.title]} />
+                      <HoverModal {...hoverContents[item.title]} onClose={() => setActiveItem(null)} />
                     </div>
                   )}
                 </li>
@@ -159,7 +168,16 @@ const Navbar = () => {
         {MenuItems.map((item, index) => (
           <ul key={index}>
             <li className="mr-4">
-              <Link className="font-medium text-gray-600 lg:text-[1.0rem] text-[0.9rem]  leading-[1.3] hover:text-orange-500" href={item.link}>{item.title}</Link>
+              <Link
+                className={`font-medium lg:text-[1.0rem] text-[0.9rem] leading-[1.3] hover:text-orange-500 rounded-md px-2 py-1 ${
+                  pathname && item.link !== "/" && pathname.startsWith(item.link)
+                    ? "bg-orange-500 text-white hover:text-gray-100"
+                    : "text-gray-600"
+                }`}
+                href={item.link}
+              >
+                {item.title}
+              </Link>
             </li>
           </ul>
         ))}

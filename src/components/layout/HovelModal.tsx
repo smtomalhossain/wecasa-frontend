@@ -19,6 +19,7 @@ export interface HoverModalProps {
     mainLink: { title: string; link: string };
     servicesTitle: string;
     services: ServiceColumn[];
+    onClose?: () => void;
 }
 
 const HoverModal: React.FC<HoverModalProps> = ({
@@ -27,29 +28,31 @@ const HoverModal: React.FC<HoverModalProps> = ({
     mainLink,
     servicesTitle,
     services,
+    onClose,
 }) => {
     const router = useRouter();
 
     const handleBookingClick = () => {
         router.push('/domestic-cleaning/booking');
+        if (onClose) onClose();
     };
     return (
         <div className="bg-white p-5 rounded-3xl w-[550px] mx-auto my-1 shadow-lg">
             {/* Header */}
             <div className="flex flex-col items-center text-center">
-                <h2 className="text-xl font-extrabold text-orange-500 mb-4">{title}</h2>
+                <h2 className="text-lg font-extrabold text-orange-500 mb-4">{title}</h2>
                 <button
                     onClick={handleBookingClick}
-                    className="px-6 py-3 font-semibold text-white rounded-full 
+                    className="px-6 py-2 font-semibold text-white rounded-full 
                      bg-gradient-to-r from-orange-500 to-pink-500 
-                     transition-all duration-300 ease-in-out transform 
-                     hover:scale-105 hover:shadow-lg cursor-pointer"
+                     transition-all duration-300 ease-in-out transform hover:shadow-lg cursor-pointer"
                 >
                     {buttonText}
                 </button>
-                <a
+                <Link
                     href={mainLink.link}
-                    className="mt-6 flex items-center font-medium text-gray-800 dark:text-gray-200 group"
+                    onClick={onClose}
+                    className="mt-4 text-sm underline flex items-center font-medium text-gray-800 dark:text-gray-200 group"
                 >
                     {mainLink.title}
                     <svg
@@ -66,12 +69,12 @@ const HoverModal: React.FC<HoverModalProps> = ({
                             d="M14 5l7 7m0 0l-7 7m7-7H3"
                         />
                     </svg>
-                </a>
+                </Link>
             </div>
 
             {/* Services */}
-            <div className="mt-12 text-gray-800 dark:text-gray-200">
-                <h3 className="text-2xl font-bold mb-6">{servicesTitle}</h3>
+            <div className="mt-8 text-gray-800 dark:text-gray-200">
+                <h3 className="text-xl font-bold mb-4">{servicesTitle}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {services.map((col, idx) => (
                         <ul key={idx} className="space-y-2 text-gray-600 dark:text-gray-400">
@@ -82,6 +85,7 @@ const HoverModal: React.FC<HoverModalProps> = ({
                                     <li key={i} className={item.highlight ? "text-orange-500 font-medium" : ""}>
                                         <Link 
                                             href={item.link}
+                                            onClick={onClose}
                                             className="hover:text-orange-500 transition-colors duration-200"
                                         >
                                             {item.text}
