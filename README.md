@@ -1,141 +1,27 @@
-# 🌟 Wecasa Frontend
+# Wecasa Frontend
 
-![Next.js](https://img.shields.io/badge/Next.js-15.5.2-black?style=for-the-badge&logo=next.js)
-![React](https://img.shields.io/badge/React-19.1.0-blue?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
+Minimal setup to run the project.
 
-A modern, responsive frontend application for **Wecasa**, a home services platform. Built with cutting-edge technologies to deliver an exceptional user experience.
+## Requirements
+- Node.js 18+
 
-## 📋 Table of Contents
+## Install
+```bash
+npm install
+```
 
-- [✨ Features](#-features)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [🚀 Getting Started](#-getting-started)
-- [📁 Project Structure](#-project-structure)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+## Development
+```bash
+npm run dev
+# If port 3000 is busy:
+npm run dev -- --hostname localhost -p 3001
+```
 
-## ✨ Features
-
-- 🎨 **Responsive Design**: Fully responsive layout optimized for all devices
-- 🏠 **Hero Section**: Engaging landing area with compelling visuals
-- 🎨 **Color Cards**: Interactive color selection components
-- 🛠️ **Service Cards**: Showcase of available home services
-- ⭐ **Customer Reviews**: Display of user testimonials and ratings
-- 🎥 **Video Section**: Integrated promotional video content
-- 📰 **Breaking News**: Latest updates and announcements
-- 👥 **Top Clients**: Showcase of trusted client partnerships
-- 📱 **Mobile Menu**: Optimized navigation for mobile devices
-- 🔍 **Search Functionality**: Easy service discovery
-- 🌐 **Multi-language Support**: Internationalization ready
-
-## 🛠️ Tech Stack
-
-- **Framework**: [Next.js 15](https://nextjs.org/) - The React Framework for Production
-- **UI Library**: [React 19](https://reactjs.org/) - A JavaScript library for building user interfaces
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) - A utility-first CSS framework
-- **Language**: [TypeScript 5](https://www.typescriptlang.org/) - Typed JavaScript
-- **Icons**: [Heroicons](https://heroicons.com/) & [React Icons](https://react-icons.github.io/react-icons/)
-- **Animations**: [React Fast Marquee](https://www.npmjs.com/package/react-fast-marquee) - Smooth scrolling animations
-- **Linting**: [ESLint](https://eslint.org/) - Code quality tool
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (version 18 or higher)
-- npm, yarn, pnpm, or bun
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/wecasa-frontend.git
-   cd wecasa-frontend
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   # or
-   bun install
-   ```
-
-3. **Run the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   # or
-   bun dev
-   ```
-
-4. **Open your browser**
-
-   Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
-
-### Build for Production
-
+## Production
 ```bash
 npm run build
-npm run start
+npm start
 ```
 
-## 📁 Project Structure
-
-```
-wecasa-frontend/
-├── public/                 # Static assets
-│   ├── app-store.png
-│   ├── google-play.png
-│   └── ... (images and icons)
-├── src/
-│   ├── app/                # Next.js app directory
-│   │   ├── layout.tsx      # Root layout
-│   │   ├── page.tsx        # Home page
-│   │   └── globals.css     # Global styles
-│   ├── assets/             # Data and types
-│   │   ├── data.ts         # Services and content data
-│   │   ├── menuData.ts     # Navigation menu data
-│   │   └── types.ts        # TypeScript type definitions
-│   └── components/         # React components
-│       └── Home/           # Home page components
-│           ├── Header.tsx
-│           ├── HeroSection.tsx
-│           ├── ServiceCard.tsx
-│           ├── Review.tsx
-│           ├── VideoSection.tsx
-│           ├── BreakingNews.tsx
-│           ├── TopClients.tsx
-│           ├── Footer.tsx
-│           └── ...
-├── package.json
-├── tailwind.config.js
-├── next.config.ts
-└── README.md
-```
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is private and proprietary. All rights reserved.
-
----
-
-Made with ❤️ for Wecasa
+## Tech
+Next.js, React, TypeScript, Tailwind CSS.
