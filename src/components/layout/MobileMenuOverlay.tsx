@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from 'react';
-import MobileMenu from '../Home/MobileMenu';
+import MobileMenu from './MobileMenu';
 
 interface MobileMenuOverlayProps {
   isOpen: boolean;

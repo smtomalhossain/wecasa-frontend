@@ -3,6 +3,7 @@
 import { mobileMenuData } from '@/assets/mobileMenuData';
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { GoChevronRight } from 'react-icons/go';
 
 // -------------------- Types --------------------
@@ -50,6 +51,7 @@ interface MobileMenuProps {
 const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
   // Active category state
   const [activeCategory, setActiveCategory] = useState<CategoryItem | null>(null);
+  const router = useRouter();
 
   // Lock scroll when menu is open
   useEffect(() => {
@@ -65,6 +67,20 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
   // Handle category click
   const handleCategoryClick = (category: CategoryItem) => setActiveCategory(category);
 
+  // Helpers to resolve hrefs similar to desktop logic
+  const resolveHrefForText = (text: string): string => {
+    if (text === 'Ménage état des lieux') {
+      return '/femme-menage-domicile/cat/menage-etat-des-lieux';
+    }
+    return '/';
+  };
+
+  const resolveFooterHref = (title: string): string => {
+    if (title === 'Devenir aide ménagère Wecasa') return '/pro/inscription-aide-menagere';
+    if (title === 'Voir les services ménage') return '/femme-menage-domicile';
+    return '/';
+  };
+
   // Render normal links
   const renderLinks = (links: (string | SectionLink)[]) => (
     <ul className="space-y-4">
@@ -72,20 +88,23 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
         <li key={index}>
           {typeof link === 'object' ? (
             link.button ? (
-              <button className="w-full text-white bg-orange-500 rounded-full px-6 py-3 font-semibold text-lg hover:bg-orange-600 transition-colors">
+              <button
+                className="w-full text-white bg-orange-500 rounded-full px-6 py-3 font-semibold text-lg hover:bg-orange-600 transition-colors"
+                onClick={onClose}
+              >
                 {link.title}
               </button>
             ) : link.subHeader ? (
               <h4 className="text-sm font-bold text-gray-800 mt-6 mb-2">{link.title}</h4>
             ) : link.underline ? (
-              <a href="#" className="block text-sm font-medium text-gray-800 underline hover:text-orange-500">
+              <Link href={resolveFooterHref(link.title)} onClick={onClose} className="block text-sm font-medium text-gray-800 underline hover:text-orange-500">
                 {link.title}
-              </a>
+              </Link>
             ) : null
           ) : (
-            <a href="#" className="block text-sm font-medium text-gray-600 hover:text-orange-500">
+            <Link href={resolveHrefForText(link)} onClick={onClose} className="block text-sm font-medium text-gray-600 hover:text-orange-500">
               {link}
-            </a>
+            </Link>
           )}
         </li>
       ))}
@@ -97,10 +116,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
     <ul className="space-y-2">
       {links.map((link, index) => (
         <li key={index}>
-          <a href="#" className="w-full flex justify-between items-center text-sm font-medium text-gray-800">
+          <Link href={resolveHrefForText(link)} onClick={onClose} className="w-full flex justify-between items-center text-sm font-medium text-gray-800">
             {link}
             <GoChevronRight />
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -109,8 +128,8 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
   const data: MobileMenuData = mobileMenuData;
 
   return (
-    <div className="fixed top-0 left-0 w-80 md:w-120 h-full bg-[#f3f3f3] z-50 overflow-y-auto lg:hidden">
-      <div className="p-6">
+    <div className="fixed top-0 left-0 w-80 md:w-120 h-full bg-[#f3f3f3] z-50 overflow-hidden lg:hidden">
+      <div className="p-6 h-full flex flex-col">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
           <Link href="/" className="flex items-center">
@@ -123,9 +142,11 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
           </button>
         </div>
 
-        {/* Main Menu or Sub Menu */}
-        {!activeCategory ? (
-          <div className="space-y-4">
+        {/* Sliding content container */}
+        <div className="relative flex-1 overflow-hidden">
+          {/* Main Menu Panel */}
+          <div className={`absolute inset-0 overflow-y-auto pr-2 transition-transform duration-300 ease-out ${activeCategory ? '-translate-x-full' : 'translate-x-0'}`}>
+            <div className="space-y-4">
             {/* Universe Menu */}
             <div>
               <h3 className="text-xl font-bold mb-4">{data.univers.title}</h3>
@@ -147,7 +168,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
             <ul className="space-y-2">
               {data.standalone.map((item, index) => (
                 <li key={index}>
-                  <a href="#" className={`text-lg font-medium text-gray-800 ${item.highlight ? 'text-orange-500 underline' : ''}`}>{item.name}</a>
+                  <Link href={resolveHrefForText(item.name)} onClick={onClose} className={`text-lg font-medium text-gray-800 ${item.highlight ? 'text-orange-500 underline' : ''}`}>{item.name}</Link>
                 </li>
               ))}
             </ul>
@@ -158,7 +179,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
               <ul>
                 {data.monCompte.items.map((item, index) => (
                   <li key={index}>
-                    <a href="#" className="text-sm underline font-medium text-gray-800">{item}</a>
+                    <Link href="/" onClick={onClose} className="text-sm underline font-medium text-gray-800">{item}</Link>
                   </li>
                 ))}
               </ul>
@@ -170,44 +191,60 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
               <ul className="space-y-4">
                 {data.aPropos.items.map((item, index) => (
                   <li key={index}>
-                    <a href="#" className="text-sm underline font-medium text-gray-800">{item}</a>
+                    <Link href="/" onClick={onClose} className="text-sm underline font-medium text-gray-800">{item}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        ) : (
-          <div>
+          {/* End of space-y-4 wrapper */}
+          </div>
+          {/* End of Main Menu absolute panel */}
+
+          {/* Sub Menu Panel */}
+          <div className={`absolute inset-0 overflow-y-auto pl-2 transition-transform duration-300 ease-out ${activeCategory ? 'translate-x-0' : 'translate-x-full'}`}>
             {/* Sub-menu */}
             <div className="flex items-center mb-6">
               <button onClick={handleBackClick} className="text-gray-600 cursor-pointer hover:text-gray-900 focus:outline-none" aria-label="Back to main menu">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-              <span className="text-xl font-medium text-gray-800">Retour</span>
+              <span className="text-lg font-medium text-gray-800">Retour</span>
 
               </button>
             </div>
 
             {/* Main Title and Button */}
-            <div className="text-center mb-6">
-              <h2 className="text-lg font-extrabold text-orange-500 mb-4">{activeCategory.subPage.title}</h2>
-              <button className="w-full text-white rounded-full px-6 py-3 cursor-pointer font-semibold text-lg hover:opacity-90 transition-opacity bg-gradient-to-r from-orange-400 to-pink-500">
-                {activeCategory.subPage.button.text}
-              </button>
-            </div>
+            {activeCategory && (
+              <div className="text-center mb-6">
+                <h2 className="text-base font-extrabold text-orange-500 mb-4">{activeCategory.subPage.title}</h2>
+                <button
+                  className="w-full text-white rounded-full px-6 py-2 cursor-pointer font-semibold text-base hover:opacity-90 transition-opacity bg-gradient-to-r from-orange-400 to-pink-500"
+                  onClick={() => {
+                    if (activeCategory.name === 'Ménage & repassage') {
+                      router.push('/domestic-cleaning/booking');
+                    } else {
+                      router.push('/');
+                    }
+                    onClose();
+                  }}
+                >
+                  {activeCategory.subPage.button.text}
+                </button>
+              </div>
+            )}
 
             <hr className="my-6 border-gray-200" />
 
             {/* Sections Links */}
-            {activeCategory.subPage.sections.map((section, index) => (
+            {activeCategory && activeCategory.subPage.sections.map((section, index) => (
               <div key={index}>
                 <h4 className="text-base font-bold text-gray-800 mt-6 mb-2">{section.title}</h4>
                 {section.type === 'links' && (
                   <>
                     {renderLinks(section.links)}
                     {section.footerLinks?.map((link, i) => (
-                      <a key={i} href="#" className="block text-sm font-medium text-gray-800 underline hover:text-orange-500 mt-2">{link.title}</a>
+                      <Link key={i} href={resolveFooterHref(link.title)} onClick={onClose} className="block text-sm font-medium text-gray-800 underline hover:text-orange-500 mt-2">{link.title}</Link>
                     ))}
                   </>
                 )}
@@ -215,7 +252,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
               </div>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
