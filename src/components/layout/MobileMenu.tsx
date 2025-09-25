@@ -128,7 +128,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ onClose }) => {
   const data: MobileMenuData = mobileMenuData;
 
   return (
-    <div className="fixed top-0 left-0 w-80 md:w-120 h-full bg-[#f3f3f3] z-50 overflow-hidden lg:hidden">
+    <div className="fixed top-0 left-0 w-full md:w-120 h-full bg-[#f3f3f3] z-50 overflow-hidden lg:hidden">
       <div className="p-6 h-full flex flex-col">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">

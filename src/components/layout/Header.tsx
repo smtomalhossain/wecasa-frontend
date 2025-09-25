@@ -33,6 +33,7 @@ const Navbar = () => {
 
   return (
     <div className=" bg-white sticky w-full top-0 z-50">
+      
       {/* Top Banner */}
       {isClient && bannerVisible && (
         <div className="relative text-left font-medium py-3 bg-[rgb(234,102,63)] px-4 md:px-0 space-y-2">
